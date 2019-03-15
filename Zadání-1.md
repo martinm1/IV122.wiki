@@ -6,14 +6,6 @@ Zadání: Které z přirozených čísel menších než 10000 má nejvíce děli
 Počet dělitelů tohoto čísla je 63.\
 Číslo není jednoznačné.
 ### A1: Kód:
-    public static int getNumOfDivisors(int i){
-        int numOfDivisorsOfI = 0;
-        for(int j = 1; j < i; j++){
-                if(i % j == 0) numOfDivisorsOfI++;
-        }
-        return numOfDivisorsOfI;
-    }
-
     public static void one(){
         int number = 1;
         int maxNumOfDivisors = 0;
@@ -33,11 +25,6 @@ Počet dělitelů tohoto čísla je 63.\
                 maxNumOfDivisors = numOfDivisorsOfI;
             }
         }
-        
-        System.out.println("1 : cislo s nejvetsim poctem delitelu: " + number);
-        System.out.println("1 : pocet delitelu toho cisla: " + maxNumOfDivisors);
-        System.out.println("1 : cislo je jednoznacne: " + unambiguous);
-    }
         
         System.out.println("1 : cislo s nejvetsim poctem delitelu: " + number);
         System.out.println("1 : pocet delitelu toho cisla: " + maxNumOfDivisors);
