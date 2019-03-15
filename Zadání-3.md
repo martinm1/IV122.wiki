@@ -176,3 +176,107 @@ https://github.com/martinm1/IV122/blob/master/cv3/BAAbsolutive.svg
         svg.save();
     }
 ```
+### B: B absolutně: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv3/BBAbsolutive.svg
+![](https://github.com/martinm1/IV122/blob/master/cv3/BBAbsolutive.png)
+### B: B absolutně: Kód:
+```java
+    public static void BBAbsolutive(int numberOfIterations){
+        int size = 500;
+        SVG svg = new SVG(size, size, "BBAbsolutive");
+        
+        double[] pointsX = new double[4];
+        double[] pointsY = new double[4];
+        
+        pointsX[0] = 0;
+        pointsY[0] = 0;
+        
+        pointsX[1] = size;
+        pointsY[1] = 0;
+        
+        pointsX[2] = size;
+        pointsY[2] = size;
+        
+        pointsX[3] = 0;
+        pointsY[3] = size;
+        
+        for(int i = 0; i< numberOfIterations; i++){
+            for(int j = 0; j < 4; j++){
+                svg.line(pointsX[j], pointsY[j], pointsX[(j+1)%4], pointsY[(j+1)%4], 0, 0, 0);
+            }
+            
+            double point0Xorig = pointsX[0];
+            double point0Yorig = pointsY[0];
+            
+            
+            for(int j = 0; j < 3; j++){
+                double numberX = pointsX[j] + (1.0/4.0)*(pointsX[j+1] - pointsX[j]);
+                pointsX[j] = numberX;
+                
+                double numberY = pointsY[j] + (1.0/4.0)*(pointsY[j+1] - pointsY[j]);
+                pointsY[j] = numberY;
+            }
+            
+            double numberX = pointsX[3] + (1.0/4.0)*(point0Xorig - pointsX[3]);
+            pointsX[3] = numberX;
+                
+            double numberY = pointsY[3] + (1.0/4.0)*(point0Yorig - pointsY[3]);
+            pointsY[3] = numberY;
+        }
+        
+        svg.save();
+    }
+```
+### B: C absolutně: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv3/BCAbsolutive.svg
+![](https://github.com/martinm1/IV122/blob/master/cv3/BCAbsolutive.png)
+### B: C absolutně: Kód:
+```java
+    public static void BCAbsolutive(double radius, double step){
+        int size = 500;
+        SVG svg = new SVG(size, size, "BCAbsolutive");
+        
+        double centerX = size/2;
+        double centerY = size/2;
+        
+        for(double i = -radius; i < radius; i+=step){
+            
+            double angle = Math.acos(i/radius);
+            
+            svg.line(centerX + i, centerY + radius*Math.sin(angle), centerX + i, centerY - radius*Math.sin(angle), 0, 0, 0);
+            svg.line(centerY + radius*Math.sin(angle), centerX + i, centerY - radius*Math.sin(angle), centerX + i, 0, 0, 0);
+        }
+        
+        svg.save();
+    }
+```
+### B: D absolutně: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv3/BDAbsolutive.svg
+![](https://github.com/martinm1/IV122/blob/master/cv3/BDAbsolutive.png)
+### B: D absolutně: Kód:
+```java
+    public static void BDAbsolutive(double radius, double step){
+        int size = 500;
+        SVG svg = new SVG(size, size, "BDAbsolutive");
+        
+        double centerX = size/2;
+        double centerY = size/2;
+        
+        
+        for(double i = radius; i > 0; i-=step){
+            svg.line(centerX + i*Math.cos(-90* 2*Math.PI/360), centerY + i*Math.sin(-90* 2*Math.PI/360), 
+                     centerX + i*Math.cos(-210* 2*Math.PI/360), centerY + i*Math.sin(-210* 2*Math.PI/360), 
+                    0, 0, 0);
+            
+            svg.line(centerX + i*Math.cos(-210* 2*Math.PI/360), centerY + i*Math.sin(-210* 2*Math.PI/360), 
+                     centerX + i*Math.cos(-330* 2*Math.PI/360), centerY + i*Math.sin(-330* 2*Math.PI/360), 
+                    0, 0, 0);
+            
+            svg.line(centerX + i*Math.cos(-90* 2*Math.PI/360), centerY + i*Math.sin(-90* 2*Math.PI/360), 
+                     centerX + i*Math.cos(-330* 2*Math.PI/360), centerY + i*Math.sin(-330* 2*Math.PI/360), 
+                    0, 0, 0);
+        }
+        
+        svg.save();
+    }
+```
