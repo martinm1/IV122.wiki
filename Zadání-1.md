@@ -225,3 +225,37 @@ public class SVG {
     }
 }
 ```
+### B: Část 2: Zadání:
+Práci s bitmapovou grafikou otestujte vytvořením následujícího obrázku: ...
+### B: Část 2: Obrázek:
+![](https://github.com/martinm1/IV122/blob/master/cv1/bitmap.png)
+### B: Část 1: Kód: 
+```java
+    public static void bitmap(){
+        int w = 500;
+        int h = 500;
+        
+        ColorProcessor ip = new ColorProcessor(w, h);
+        
+        
+        int[] pixelRGB = new int[3];
+        
+        pixelRGB[0] = 0;
+        pixelRGB[1] = 0;
+        pixelRGB[2] = 0;
+        
+        for (int x = 0; x < w; x++)
+        {
+            for (int y = 0; y < h; y++)
+            {
+                pixelRGB[0] = x*(256-1)/w;
+                pixelRGB[2] = y*(256-1)/h;
+                ip.putPixel(x, y, pixelRGB);
+            }
+        }
+        ImagePlus img = new ImagePlus("image", ip);
+        //img.show();
+        FileSaver fs = new FileSaver(img);
+        fs.saveAsPng("bitmap.png");
+    }
+```
