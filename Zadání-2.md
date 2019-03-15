@@ -243,3 +243,158 @@ Implementujte několik metod pro aproximativní výpočet hodnoty π(minimálně
         return (4.0*success/total);
     }
 ```
+# D) Přibližné umocňování
+### D: Zadání:
+Přibližné umocňování: Pouze za použití základních aritmetických operací (+, -, *, /, porovnání) implementujte funkci pro přibližný výpočet x^y (pro kladná, ale ne nutně celá čísla x,y). Zkuste vymyslet a implementoval alespoň dvě rozdílné metody. Vyhodnoťte přesnost implementovaných metod – pro jaké hodnoty x,y dávají uspokojivé výsledky? Liší se jejich rychlost?
+### D: Pomocí náhodného hledání n-té odmocniny:
+Pomalé, dává uspokojivé výsledky pro velké množtví iterací, malá čísla, celočíselné exponenty a exponenty blízké celočíseným.
+### D: Pomocí náhodného hledání n-té odmocniny : Kód:
+```java
+    public static BigDecimal ApproximatePowerRandom(double number, double exponent, int numberOfIterations, int exponentPrecision){
+        int wholeExponent = (int) Math.floor(exponent);
+        
+        
+        double exponentMultipliedBy = Math.floor(myPower(new BigDecimal(10), exponentPrecision).doubleValue());
+        
+        int restOfExponent = (int) Math.floor( exponentMultipliedBy * (exponent - (double) wholeExponent));
+        
+        int exponentMultipliedByInt = ((int) exponentMultipliedBy);
+        
+        
+        BigDecimal multiplier = ApproximateNthRootRandom(
+                    myPower(new BigDecimal(number), restOfExponent),
+                    exponentMultipliedByInt, 
+                    numberOfIterations
+                    );
+        
+        
+        return myPower(new BigDecimal(number), wholeExponent).multiply(multiplier);
+    }
+
+    public static BigDecimal ApproximateNthRootRandom(BigDecimal number, int n, int numberOfIterations){
+        BigDecimal lowerBound = new BigDecimal(0);
+        BigDecimal upperBound = number;
+        
+        
+        Random rand = new Random();
+            double a = rand.nextDouble();
+        
+        for(int i = 0; i < numberOfIterations; i++){
+            BigDecimal sum = lowerBound.add(upperBound);
+            double random = lowerBound.doubleValue() + rand.nextDouble()*(upperBound.doubleValue() - lowerBound.doubleValue());
+            BigDecimal nextRandom = new BigDecimal(random);
+            
+            if(myPower(nextRandom, n).compareTo(number) > 0){
+                upperBound = nextRandom;
+            }
+            else{
+                lowerBound = nextRandom;
+            }
+        }
+        
+        BigDecimal sum = lowerBound.add(upperBound);
+        BigDecimal average = sum.divide(new BigDecimal(2));
+        
+        return average;
+    }
+
+    public static BigDecimal myPower(BigDecimal number, int power){
+        BigDecimal result = new BigDecimal(1);
+        if(power == 0 ) return new BigDecimal(0);
+        for(int i = 0; i < power; i++){
+            result = result.multiply(number);
+        }
+        return result;
+    }
+```
+### D: Pomocí hledání n-té odmocniny:
+O něco rychlejší, opět dává uspokojivé výsledky pro velké množtví iterací, malá čísla a celočíselné exponenty a exponenty blízké celočíseným.
+### D: Pomocí náhodného hledání n-té odmocniny : Kód:
+```java
+    public static BigDecimal ApproximatePowerBisection(double number, double exponent, int numberOfIterations, int exponentPrecision){
+        int wholeExponent = (int) Math.floor(exponent);
+        
+        
+        double exponentMultipliedBy = Math.floor(myPower(new BigDecimal(10), exponentPrecision).doubleValue());
+        
+        int restOfExponent = (int) Math.floor( exponentMultipliedBy * (exponent - (double) wholeExponent));
+        
+        int exponentMultipliedByInt = ((int) exponentMultipliedBy);
+        
+        
+        BigDecimal multiplier = ApproximateNthRootBisection(
+                    myPower(new BigDecimal(number), restOfExponent),
+                    exponentMultipliedByInt, 
+                    numberOfIterations
+                    );
+        
+        
+        return myPower(new BigDecimal(number), wholeExponent).multiply(multiplier);
+    }
+
+    public static BigDecimal ApproximateNthRootBisection(BigDecimal number, int n, int numberOfIterations){
+        BigDecimal lowerBound = new BigDecimal(0);
+        BigDecimal upperBound = number;
+        
+        for(int i = 0; i < numberOfIterations; i++){
+            BigDecimal sum = lowerBound.add(upperBound);
+            BigDecimal average = sum.divide(new BigDecimal(2));
+            
+            if(myPower(average, n).compareTo(number) > 0){
+                upperBound = average;
+            }
+            else{
+                lowerBound = average;
+            }
+        }
+        
+        BigDecimal sum = lowerBound.add(upperBound);
+        BigDecimal average = sum.divide(new BigDecimal(2));
+        
+        return average;
+    }
+
+    public static BigDecimal myPower(BigDecimal number, int power){
+        BigDecimal result = new BigDecimal(1);
+        if(power == 0 ) return new BigDecimal(0);
+        for(int i = 0; i < power; i++){
+            result = result.multiply(number);
+        }
+        return result;
+    }
+```
+### D: Pomocí sčítání řady e^(y*ln x):
+Poměrně rychlé a přesné. Dává uspokojivé výsledky při velkém množství iterací. 
+### D: Pomocí sčítání řady e^(y*ln x):
+```java
+    public static double SeriesApproximatePower(double number, double exponent, int numberOfIterations, int numberOfLogarithmIterations, MathContext mc){
+        BigDecimal result = new BigDecimal(0);
+        
+        BigDecimal newExponent = (new BigDecimal(1)).multiply(new BigDecimal(exponent)).multiply(myLogarithm(number, numberOfLogarithmIterations, mc));
+        
+        for(int k = 0; k < numberOfIterations; k++){
+            BigDecimal part = new BigDecimal(1);
+            for(int i = 0; i < k; i++) part = part.multiply(newExponent);
+            
+            result = result.add(part.divide(myFactorial(k), mc));
+        }
+        return result.doubleValue();
+    }
+    
+    public static BigDecimal myLogarithm(double number, int numberOfIterations, MathContext mc){
+        BigDecimal result = new BigDecimal(0);
+        for(int k = 0; k < numberOfIterations; k++){
+            BigDecimal part = new BigDecimal(1);
+            for(int i = 0; i < 2*k+1; i++) part = part.multiply(new BigDecimal(number-1).divide(new BigDecimal(number+1), mc));
+            
+            result = result.add((new BigDecimal(2.0)).multiply(part).divide(new BigDecimal(2*k+1), mc));
+        }
+        return result;
+    }
+    
+    public static BigDecimal myFactorial(int k){
+        BigDecimal result = new BigDecimal(1);
+        for(int i = 1; i <=k; i++) result = result.multiply(new BigDecimal(i));
+        return result;
+    }
+```
