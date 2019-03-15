@@ -185,6 +185,8 @@ Hodnota prvku je 1594323.
 ### B: Část 1: Zadání: 
 Vytvořte si vlastní knihovnu (případně najděte vhodnou existující) pro snadnou práci
 s vektorovou i bitmapovou grafikou.
+### B: Část 1: Poznámka: 
+Kód třídy SVG použitý pro řešení tohoto zadání se nemusí přesně shodovat s kódem používaným pro řešení dalších zadání. 
 ### B: Část 1: Kód: 
 ```java
 package com.mycompany.IV122;
