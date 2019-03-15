@@ -161,16 +161,7 @@ Výstup zpracujte jako obrázek, zkuste najít vstupy, které dávají zajímav�
                 field[x][y] = new BigDecimal(2*d);
             }
         }
-        
-        for (int x = 0; x < w; x++)
-        {
-            for (int y = 0; y < h; y++)
-            {
-                //System.out.print(" "+field[x][y]+" ");
-            }
-            //System.out.print("\n");
-        }
-        
+     
         ColorProcessor ip = new ColorProcessor(w, h);
         
         
@@ -197,7 +188,6 @@ Výstup zpracujte jako obrázek, zkuste najít vstupy, které dávají zajímav�
             }
         }
         ImagePlus img = new ImagePlus("image", ip);
-        //img.show();
         FileSaver fs = new FileSaver(img);
         fs.saveAsPng("pascalTriangle.png");
     }
