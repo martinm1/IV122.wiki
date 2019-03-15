@@ -57,3 +57,42 @@ public class Turtle {
     }
 }
 ```
+### A: Část 2: Zadání:
+Pro otestování knihovny vytvořte funkce pro vykreslení pravidelného mnohoúhelníku a různých hvězdiček.
+### A: Část 2: Obrázky:
+https://github.com/martinm1/IV122/blob/master/cv3/A1.svg \
+https://github.com/martinm1/IV122/blob/master/cv3/A2.svg \
+![](https://github.com/martinm1/IV122/blob/master/cv3/A1.png)
+![](https://github.com/martinm1/IV122/blob/master/cv3/A2.png)
+### A: Část 2: Kód:
+```java
+    public static void A1(double step){
+        int size = 500;
+        SVG svg = new SVG(size, size, "A1");
+        
+        Turtle turtle = new Turtle();
+        turtle.initTurtle(size/2, size/2, 0, svg);
+        turtle.pendown();
+        
+        for(int i = 0; i< 8; i++){
+            turtle.forward(step);
+            turtle.left(45* 2*Math.PI/360);
+        }
+        svg.save();
+    }
+    
+    public static void A2(double step){
+        int size = 500;
+        SVG svg = new SVG(size, size, "A2");
+        
+        Turtle turtle = new Turtle();
+        turtle.initTurtle(size/2, size/2, 0, svg);
+        turtle.pendown();
+        
+        for(int i = 0; i< 9; i++){
+            turtle.forward(step);
+            turtle.left(160* 2*Math.PI/360);
+        }
+        svg.save();
+    }
+```
