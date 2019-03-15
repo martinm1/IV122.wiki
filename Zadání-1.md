@@ -263,8 +263,8 @@ Práci s bitmapovou grafikou otestujte vytvořením následujícího obrázku: .
 Práci s vektorovou grafikou otestujte vytvořením hvězdy a několika jejích variací (ne nutně
 přesně těch uvedených). Vyvarujte se copy&paste kódu.
 ### B: Část 3: Obrázky:
-![star4](https://github.com/martinm1/IV122/blob/master/cv1/star4.svg) \
-![star4](https://github.com/martinm1/IV122/blob/master/cv1/weirdThing.svg) \
+https://github.com/martinm1/IV122/blob/master/cv1/star4.svg \
+https://github.com/martinm1/IV122/blob/master/cv1/weirdThing.svg \
 ![star4](https://github.com/martinm1/IV122/blob/master/cv1/star4.png)
 ![weirdThing](https://github.com/martinm1/IV122/blob/master/cv1/weirdThing.png)
 ### B: Část 3: Kód:
