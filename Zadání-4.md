@@ -182,3 +182,53 @@ Pomocí bitmapové grafiky (operace putpixel) vykreslete následující útvary 
         fs.saveAsPng("SpiralParametric.png");
     }
 ```
+### A: 4: Obrázek:
+![](https://github.com/martinm1/IV122/blob/master/cv4/TriangleImplicit.png)
+### A: 4: Kód:
+```java
+    public static void TriangleImplicit(int side){
+        int w = 500;
+        int h = 500;
+        
+        int centerX = 250;
+        int centerY = 250;
+        
+        ColorProcessor ip = new ColorProcessor(w, h);
+        
+        
+        int[] pixelRGB = new int[3];
+        int[] pixelRGBinner = new int[3];
+        
+        pixelRGB[0] = 255;
+        pixelRGB[1] = 255;
+        pixelRGB[2] = 255;
+        
+        pixelRGBinner[0] = 0;
+        pixelRGBinner[1] = 0;
+        pixelRGBinner[2] = 0;
+        
+        for (int x = 0; x < w; x++)
+        {
+            for (int y = 0; y < h; y++)
+            {
+                if(y <= centerY
+                   && x>= centerX && x<= centerX + side
+                   && y >= centerY - Math.tan(60 * 2*Math.PI/360)*(x-centerX)
+                   && y >= centerY - Math.tan(60 * 2*Math.PI/360)*(centerX+ side - x)){
+                    
+                    pixelRGBinner[0] = (int) (255*(x - centerX)/(side)); //x*(256-1)/w;
+                    pixelRGBinner[2] = (int) (255*(y - centerY)/((side/2)*Math.tan(60 * 2*Math.PI/360)));
+                    pixelRGBinner[1] = (int) (255*(side - x + centerX)/(side));
+                    ip.putPixel(x, y, pixelRGBinner);
+                
+                }
+                else
+                    ip.putPixel(x, y, pixelRGB);
+            }
+        }
+        ImagePlus img = new ImagePlus("image", ip);
+        //img.show();
+        FileSaver fs = new FileSaver(img);
+        fs.saveAsPng("TriangleImplicit.png");
+    }
+```
