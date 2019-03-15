@@ -1,6 +1,6 @@
 # A) Hrátky s čísly
 ## 1.  Které z přirozených čísel menších než 10000 má nejvíce dělitelů? Je odpověď na tuto
-otázku jednoznačná?
+## otázku jednoznačná?
 ### Výsledky:
 Číslo s největším počtem dělitelů je 9240.\
 Počet dělitelů tohoto čísla je 63.\
