@@ -134,6 +134,7 @@ Vstup: n, d
 Výstup: Prvních n řádků Pascalova trojúhelníku, přičemž však nevypisujeme přímo čísla, ale znázorňujeme zbytek po dělení d.
 Výstup zpracujte jako obrázek, zkuste najít vstupy, které dávají zajímavý výstup.
 ### B: Obrázek:
+Pro pascalTriangle(500, 5):
 ![](https://github.com/martinm1/IV122/blob/master/cv2/pascalTriangle.png)
 ### B: Kód:
 ```java
