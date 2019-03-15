@@ -73,9 +73,9 @@ sudé,  vyděl  jej  dvěma,  pokud  je  liché,  vynásob  jej  třemi  a  při
 postup opakuj, dokud nedostaneš číslo jedna. Například pro číslo 27 potřebujeme
 111 kroků, než se dostaneme na číslo 1. Pro které číslo menší než 10000 potřebujeme
 nejvíce kroků?
-## A3: Výsledky:
+### A3: Výsledky:
 Je to číslo 6171 a potřebujume 261 kroků.
-## A3: Kód:
+### A3: Kód:
     public static int getNumOfSteps(int i){
         int steps = 0;
         do{
