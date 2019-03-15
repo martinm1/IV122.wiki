@@ -349,3 +349,373 @@ https://github.com/martinm1/IV122/blob/master/cv3/C1.svg
         if(save) svg.save();
     }
 ```
+### C: Kochova vločka: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv3/C2Koch.svg
+![](https://github.com/martinm1/IV122/blob/master/cv3/C2Koch.png)
+### C: Kochova vločka: Kód:
+```java
+    public static void kochSide(SVG svg, Turtle turtle, int numberOfIterations, double step){
+        
+        
+        if(numberOfIterations == 0){
+            turtle.forward(step);
+        }
+        else{
+            kochSide(svg, turtle, numberOfIterations - 1, step/3);
+            turtle.left(60* 2*Math.PI/360);
+            kochSide(svg, turtle, numberOfIterations - 1, step/3);
+            turtle.right(120* 2*Math.PI/360);
+            kochSide(svg, turtle, numberOfIterations - 1, step/3);
+            turtle.left(60* 2*Math.PI/360);
+            kochSide(svg, turtle, numberOfIterations - 1, step/3);
+            
+        }
+        
+        
+    }
+    
+    public static void C2Koch(int numberOfIterations, double step){
+        int size = 500;
+        SVG svg = new SVG(size, size, "C2Koch");
+        Turtle turtle = new Turtle();
+        turtle.initTurtle(size/2, size/2, 0, svg);
+        turtle.pendown();
+        
+        kochSide(svg, turtle, numberOfIterations, step);
+        turtle.right(120* 2*Math.PI/360);
+        kochSide(svg, turtle, numberOfIterations, step);
+        turtle.right(120* 2*Math.PI/360);
+        kochSide(svg, turtle, numberOfIterations, step);
+        
+        svg.save();
+    }
+```
+### C: Sierpińského trojúhelník: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv3/C3SierpinskiTriangle.svg
+![](https://github.com/martinm1/IV122/blob/master/cv3/C3SierpinskiTriangle.png)
+### C: Sierpińského trojúhelník: Kód:
+```java
+    public static void triangleIteration(SVG svg, Turtle turtle, int numberOfIterations, double step){
+        if(numberOfIterations == 0){
+            for(int i = 0; i < 3; i++){
+                turtle.forward(step);
+                turtle.left(120* 2*Math.PI/360);
+            }
+        }
+        else{
+            triangleIteration(svg, turtle, numberOfIterations - 1, step/2);
+            
+            turtle.penup();
+            turtle.forward(step/2);
+            turtle.pendown();
+            
+            triangleIteration(svg, turtle, numberOfIterations - 1, step/2);
+            
+            turtle.left(120* 2*Math.PI/360);
+            turtle.penup();
+            turtle.forward(step/2);
+            turtle.pendown();
+            turtle.right(120* 2*Math.PI/360);
+            
+            triangleIteration(svg, turtle, numberOfIterations - 1, step/2);
+            
+            turtle.right(120* 2*Math.PI/360);
+            turtle.forward(step/2);
+            
+            turtle.left(120* 2*Math.PI/360);
+        }
+    
+    }
+    
+    public static void C3SierpinskiTriangle(int numberOfIterations, double step){
+        int size = 500;
+        SVG svg = new SVG(size, size, "C3SierpinskiTriangle");
+        Turtle turtle = new Turtle();
+        turtle.initTurtle(size/2, size/2, 0, svg);
+        turtle.pendown();
+        
+        triangleIteration(svg, turtle, numberOfIterations, step);
+        
+        svg.save();
+    }
+```
+### C: Pětiúhelníková vločka: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv3/C3SierpinskiTriangle.svg
+![](https://github.com/martinm1/IV122/blob/master/cv3/C3SierpinskiTriangle.png)
+### C: Pětiúhelníková vločka: Kód:
+```java
+    public static void snowFlakeIteration(SVG svg, Turtle turtle, int numberOfIterations, double step){
+        double angle = (180 - ((5-2)*180/5)) *2*Math.PI/360;
+        if(numberOfIterations == 0){
+            
+            
+            turtle.penup();
+            turtle.forward(step);
+            turtle.left(angle);
+            turtle.forward(step);
+            
+            turtle.left(angle);
+            turtle.forward(step);
+            
+            turtle.right(angle);
+            turtle.forward(step);
+            turtle.right(angle);
+            turtle.pendown();
+            
+            turtle.penup();
+            turtle.forward(step); //central 5gon
+            turtle.left(180*2*Math.PI/360);//central 5gon
+            turtle.pendown();
+            turtleDrawNGon(turtle, 5, step);//central 5gon
+            turtle.penup();
+            turtle.left(180*2*Math.PI/360);//central 5gon
+            turtle.forward(-step);//central 5gon
+            turtle.pendown();
+            
+            for(int i = 0; i < 5; i++){
+                turtleDrawNGon(turtle, 5, step);
+
+                turtle.penup();
+                turtle.forward(step);
+                turtle.right(angle);
+                turtle.pendown();
+            }
+            
+            turtle.penup();
+            turtle.right(-angle);
+            turtle.forward(-step);
+            turtle.right(-angle);
+            turtle.forward(-step);
+            turtle.left(-angle);
+            turtle.forward(-step);
+            turtle.left(-angle);
+            turtle.forward(-step);
+            turtle.pendown();
+        }
+        else{
+            double goldenRatio = (Math.sqrt(5.5) + 1.0) / 2.0;
+            
+            double updatedStep = step/(goldenRatio+1);
+            
+            turtle.penup();
+            turtle.forward(step);
+            turtle.left(angle);
+            turtle.forward(step);
+            
+            turtle.left(angle);
+            turtle.forward(step);
+            
+            turtle.right(angle);
+            turtle.forward(step);
+            turtle.right(angle);
+            turtle.pendown();
+            
+            turtle.penup();
+            turtle.forward(step); //central 5gon
+            turtle.left(180*2*Math.PI/360);//central 5gon
+            turtle.pendown();
+            snowFlakeIteration(svg, turtle, numberOfIterations -1, updatedStep);//central 5gon
+            turtle.penup();
+            turtle.left(180*2*Math.PI/360);//central 5gon
+            turtle.forward(-step);//central 5gon
+            turtle.pendown();
+            
+            for(int i = 0; i < 5; i++){
+                snowFlakeIteration(svg, turtle, numberOfIterations -1, updatedStep);
+
+                turtle.penup();
+                turtle.forward(step);
+                turtle.right(angle);
+                turtle.pendown();
+            }
+            
+            turtle.penup();
+            turtle.right(-angle);
+            turtle.forward(-step);
+            turtle.right(-angle);
+            turtle.forward(-step);
+            turtle.left(-angle);
+            turtle.forward(-step);
+            turtle.left(-angle);
+            turtle.forward(-step);
+            turtle.pendown();
+        }
+    
+    }
+    
+    public static void C4SnowFlake(int numberOfIterations, double step){
+        int size = 500;
+        SVG svg = new SVG(size, size, "C4SnowFlake");
+        Turtle turtle = new Turtle();
+        turtle.initTurtle(size/2 - 120, size/2 + 200, 0, svg);
+        turtle.pendown();
+        
+        snowFlakeIteration(svg, turtle, numberOfIterations, step);
+        
+        svg.save();
+    }
+```
+# D) Kreativita želvy
+### D: Zadání:
+S využitím želví grafiky vytvořte několik vlastních zajímavých obrázků, přičemž se snažte optimalizovat poměr „délka kódu / elegance obrázkuˇ.
+### D: 1: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv3/D1.svg
+![](https://github.com/martinm1/IV122/blob/master/cv3/D1.png)
+### D: 1: Kód:
+```java
+    public static void D1(int radius, double step, int number){
+        int size = 500;
+        SVG svg = new SVG(size, size, "D1");
+        Turtle turtle = new Turtle();
+        turtle.initTurtle(size/2, size/2, 0, svg);
+        turtle.pendown();
+        
+        
+        for(int i = 0; i < number; i++){
+            turtle.forward(radius);
+            turtle.right(30 *2*Math.PI/360);
+            turtleDrawNGon(turtle, 3, step);
+            turtle.right(-30 *2*Math.PI/360);
+            turtle.penup();
+            turtle.forward(-radius);
+            turtle.pendown();
+            
+            turtle.right(360/number *2*Math.PI/360);
+        }
+        
+        svg.save();
+    }
+```
+### D: 2: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv3/D2.svg
+![](https://github.com/martinm1/IV122/blob/master/cv3/D2.png)
+### D: 2: Kód:
+```java
+    public static void D2(SVG svg, Turtle turtle, double step, int numberOfIterations){
+        boolean save = false;
+        
+        if(svg == null || turtle == null){
+            int size = 500;
+            svg = new SVG(size, size, "D2");
+            turtle = new Turtle();
+            turtle.initTurtle(size/2 - 200, size/2 +200, 0, svg);
+            turtle.pendown();
+            save = true;
+        }
+        
+        if(numberOfIterations == 0){
+            turtleDrawNGon(turtle, 4, step);
+        }
+        else{
+            double smallerStep = step/3;
+            turtleDrawNGon(turtle, 4, step);
+            D2(svg, turtle, smallerStep, numberOfIterations - 1);
+            
+            turtle.forward(step-smallerStep);
+            D2(svg, turtle, smallerStep, numberOfIterations - 1);
+            
+            turtle.forward(smallerStep);
+            turtle.left(90 *2*Math.PI/360);
+            turtle.forward(step-smallerStep);
+            turtle.right(90 *2*Math.PI/360);
+            turtle.forward(-smallerStep);
+            D2(svg, turtle, smallerStep, numberOfIterations - 1);
+            turtle.penup();
+            turtle.forward(smallerStep-step);
+            turtle.pendown();
+            D2(svg, turtle, smallerStep, numberOfIterations - 1);
+            
+            
+            turtle.left(90 *2*Math.PI/360);
+            turtle.forward(-smallerStep);
+            turtle.right(90 *2*Math.PI/360);
+            
+            
+            double evenSmallerStep = smallerStep/6;
+            turtle.penup();
+            turtle.forward(smallerStep + evenSmallerStep);
+            turtle.left(90 *2*Math.PI/360);
+            turtle.forward(evenSmallerStep);
+            turtle.right(90 *2*Math.PI/360);
+            
+            turtle.pendown();
+            D2(svg, turtle, 4*smallerStep/6, numberOfIterations - 1);
+            turtle.penup();
+            
+            turtle.left(90 *2*Math.PI/360);
+            turtle.forward(-evenSmallerStep);
+            turtle.right(90 *2*Math.PI/360);
+            
+            turtle.forward(-smallerStep - evenSmallerStep);
+            
+            turtle.left(90 *2*Math.PI/360);
+            turtle.forward(2*smallerStep-step);
+            turtle.right(90 *2*Math.PI/360);
+            turtle.pendown();
+        }
+        
+        if(save) svg.save();
+    }
+```
+### D: 3: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv3/D3.svg
+![](https://github.com/martinm1/IV122/blob/master/cv3/D3.png)
+### D: 3: Kód:
+```java
+    public static void turtleDrawNgonFromCenter(Turtle turtle, int n, double radius){
+        double innerAngle = 360/n *2*Math.PI/360;
+        
+        double step = 2*radius*Math.sin(innerAngle/2);
+        
+        turtle.penup();
+        turtle.forward(radius);
+        turtle.pendown();
+        
+        turtle.left(Math.PI - (Math.PI-innerAngle)/2);
+        
+        turtleDrawNGon(turtle, n, step);
+        
+        turtle.right(Math.PI - (Math.PI-innerAngle)/2);
+        
+        turtle.penup();
+        turtle.forward(-radius);
+        turtle.pendown();
+    }
+    
+    public static void D3(int radius, int n){
+        int size = 500;
+        SVG svg = new SVG(size, size, "D3");
+        Turtle turtle = new Turtle();
+        turtle.initTurtle(size/2, size/2, 0, svg);
+        turtle.pendown();
+        
+        for(int i = n; i > 3; i-=5){
+            turtleDrawNgonFromCenter(turtle, i, radius*i/n);
+        }
+        
+        svg.save();
+    }
+```
+# Volání funkcí programu (Metoda main):
+```java
+    public static void main(String [] args)
+    {
+        
+        A1(90);
+        A2(90);
+        BARelative(90);
+        BAAbsolutive(90);
+        BBAbsolutive(16);
+        BCAbsolutive(200, 10);
+        BDAbsolutive(101, 10);
+        BERelative(100, 12);
+        C1(null, null, 10, 200);
+        C2Koch(5, 200);
+        C3SierpinskiTriangle(5, 200);
+        C4SnowFlake(2, 100);
+        
+        D1(100, 50, 8);
+        D2(null, null, 400, 4);
+        D3(200,40);
+    }
+```
