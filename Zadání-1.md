@@ -104,7 +104,7 @@ Je to číslo 6171 a potřebujume 261 kroků.
 ### A4: Zadání:
 Jaký je součet všech prvočísel, která jsou menší než 1000 a neobsahují žádnou trojku?
 ### A4: Výsledky:
-Je to 49061.
+Součet těchto čísel je 49061.
 ### A4: Kód:
     public static boolean isPrime(int number){
         if(number == 0 || number == 1){
@@ -138,8 +138,37 @@ Je to 49061.
         System.out.println("4 : soucet: " + sum);
     }
 ### A5: Zadání:
+Uvažme posloupnost, která začíná dvěmi jedničkami a každý další člen je součtem
+dvou předchozích navýšený o jejich největšího společného dělitele. Posloupnost tedy
+začíná: 1, 1, 3, 5, 9, 15, 27, 45, 81, 135, 243, 405. Jaká je hodnota prvního prvku
+této posloupnosti, který je větší než milion?
 ### A5: Výsledky:
+Hodnota prvku je 1594323.
 ### A5: Kód:
-### A5: Zadání:
-### A5: Výsledky:
-### A5: Kód:
+    public static int euclid(int smaller, int larger){
+        if(smaller > larger){
+            int r = smaller;
+            smaller = larger;
+            larger = r;
+        }
+        while(smaller != 0){
+            int r = larger % smaller;
+            larger = smaller;
+            smaller = r;
+        }
+        
+        return larger;
+    }
+    
+    public static void five(){
+        int first = 1;
+        int second = 1;
+        
+        do{
+            int firstBefore = first;
+            first = second;
+            second = firstBefore + second + euclid(firstBefore, second);
+        } while (second < 1000000);
+        System.out.println("5 : cislo: " + second);
+    }
+# B) Práce s grafikou
