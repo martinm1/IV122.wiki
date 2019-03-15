@@ -280,3 +280,72 @@ https://github.com/martinm1/IV122/blob/master/cv3/BDAbsolutive.svg
         svg.save();
     }
 ```
+### B: E relativně: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv3/BERelative.svg
+![](https://github.com/martinm1/IV122/blob/master/cv3/BERelative.png)
+### B: E relativně: Kód:
+```java
+    public static void turtleDrawNGon(Turtle turtle, double n, double step){
+        double angle = (180 - ((n-2)*180/n)) *2*Math.PI/360;
+        for(int i = 0; i< n; i++){
+            turtle.forward(step);
+            turtle.left(angle);
+        }
+    }
+    
+    public static void BERelative(double radius, double numberOfLeaves){
+        int size = 500;
+        SVG svg = new SVG(size, size, "BERelative");
+        
+        double ngonAngle = (360/(2*numberOfLeaves)) *2*Math.PI/360;
+        double angle = (360/numberOfLeaves)*2*Math.PI/360;
+        
+        Turtle turtle = new Turtle();
+        turtle.initTurtle(size/2, size/2, 0, svg);
+        turtle.pendown();
+        
+        for(int leaf = 0; leaf < numberOfLeaves; leaf ++){
+            turtleDrawNGon(turtle, numberOfLeaves, radius*Math.sin(ngonAngle));
+            turtle.left(angle);
+        }
+        
+        svg.save();
+    }
+```
+# C) Želví grafika a fraktály
+### C: Zadání:
+S  využitím  implementace  A)  vytvořte  programy  pro  vykreslování  fraktálů.  Soustřeďte se primárně na Pětiúhelníkovou vločku, pro rozcvičení je ale vhodné začít prvním řádkem. Hilbertova křivka a Anklet jsou bonusové příklady. Vstupem programu je ve všech případech „hloubka zanořeníˇ obrazce.
+### C: Keř: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv3/C1.svg
+![](https://github.com/martinm1/IV122/blob/master/cv3/C1.png)
+### C: Keř: Kód:
+```java
+    public static void C1(SVG svg, Turtle turtle, int numberOfIterations, double step){
+        
+        boolean save = false;
+        if(turtle == null|| svg == null){
+            int size = 500;
+            svg = new SVG(size, size, "C1");
+            turtle = new Turtle();
+            turtle.initTurtle(size/2, size/2 +200, 0, svg);
+            turtle.left(90* 2*Math.PI/360);
+            turtle.pendown();
+            save = true;
+        }
+        turtle.forward(step);
+        
+        if(numberOfIterations > 0){
+            turtle.left(45* 2*Math.PI/360);
+            C1(svg, turtle, numberOfIterations - 1, step/2);
+            
+            turtle.right(45* 2*Math.PI/360);
+            turtle.right(45* 2*Math.PI/360);
+            C1(svg, turtle, numberOfIterations - 1, step/2);
+            
+            turtle.left(45* 2*Math.PI/360);
+        }
+        turtle.forward(-step);
+        
+        if(save) svg.save();
+    }
+```
