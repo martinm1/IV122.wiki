@@ -531,3 +531,21 @@ místo prvočísel budeme do spirály zakreslovat čísla dělitelná k (vyzkou�
         fs.saveAsPng("euclidCombined.png");
     }
 ```
+# Volání funkcí programu (Metoda main):
+```java
+    public static void main(String [] args)
+    {
+        one();
+        two();
+        three();
+        four();
+        five();
+        bitmap();
+        star4();
+        weirdThing();
+        ulamSpiral();
+        euclidSubtraction();
+        euclidModulo();
+        euclidCombined();
+    }
+```
