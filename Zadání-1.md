@@ -295,3 +295,97 @@ přesně těch uvedených). Vyvarujte se copy&paste kódu.
         svg.save();
     }
 ```
+# C) Ulamova spirála
+### B: Zadání: 
+Vytvořte program, který generuje Ulamovu spirálu. Vyzkoušejte, jak to dopadne, když
+místo prvočísel budeme do spirály zakreslovat čísla dělitelná k (vyzkoušejte např. 4, 5, 8). Soustřeďte se na elegantní zápis programu (vyvarujte se copy&paste kódu).
+### B: Obrázek:
+![](https://github.com/martinm1/IV122/blob/master/cv1/ulamSpiral.png)
+### B: Kód:
+```java
+    public static void ulamSpiral(){
+        int w = 200;
+        int h = 200;
+        
+        int maximum = w*h;
+        
+        ColorProcessor ip = new ColorProcessor(w, h);
+        
+        
+        
+        int[] pixelRGB = new int[3];
+        int[] pixelRGB2 = new int[3];
+        
+        pixelRGB[0] = 255;
+        pixelRGB[1] = 255;
+        pixelRGB[2] = 255;
+        
+        pixelRGB2[0] = 0;
+        pixelRGB2[1] = 0;
+        pixelRGB2[2] = 0;
+        
+        int x = 0;
+        int y = 0;
+        int zerox = 0;
+        int zeroy = 0;
+        
+        do{
+            for(; x < w; x++){
+                if(isPrime(maximum)){
+                    ip.putPixel(x, y, pixelRGB2);
+                }
+                else{
+                    ip.putPixel(x, y, pixelRGB);
+                }
+                maximum--;
+            }
+            x--;//fix x overflow
+            zeroy++;//first row is finished
+            y++;//go to the next row
+            
+            for(;y < h; y++){
+                if(isPrime(maximum)){
+                    ip.putPixel(x, y, pixelRGB2);
+                }
+                else{
+                    ip.putPixel(x, y, pixelRGB);
+                }
+                maximum--;
+            }
+            y--;//fix y overflow   
+            w--;//last column is finised
+            x--;//go to previous column
+            
+            for(; x >= zerox; x--){
+                if(isPrime(maximum)){
+                    ip.putPixel(x, y, pixelRGB2);
+                }
+                else{
+                    ip.putPixel(x, y, pixelRGB);
+                }
+                maximum--;
+            }
+            x++;//fix x overflow
+            h--;//last row is finised
+            y--;//go to previous row
+            
+            for(; y >= zeroy; y--){
+                if(isPrime(maximum)){
+                    ip.putPixel(x, y, pixelRGB2);
+                }
+                else{
+                    ip.putPixel(x, y, pixelRGB);
+                }
+                maximum--;
+            }
+            y++;//fix y overflow
+            zerox++;//first column in finished
+            x++;//go to next column
+        }while(maximum > 0);
+        
+        ImagePlus img = new ImagePlus("image", ip);
+        
+        FileSaver fs = new FileSaver(img);
+        fs.saveAsPng("ulamSpiral.png");
+    }
+```
