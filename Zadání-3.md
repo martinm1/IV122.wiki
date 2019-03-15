@@ -1,3 +1,4 @@
+Odkaz na projekt: https://github.com/martinm1/IV122/tree/master/cv3
 # A) Knihovna pro želví grafiku
 ### A: Část 1: Zadání:
 Vytvořte vlastní „knihovnuˇ pro práci s želví grafikou, tj. pro podporu minimálně následujících příkazů: forward(step), back(step), right(angle), left(angle), penup(), pendown(). Knihovna umožní také uložit výsledný obrázek do souboru (doporučeno použít SVG). Je doporučeno použít objektovou implementaci (třída Turtle).
