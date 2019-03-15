@@ -67,3 +67,37 @@ Počet takových čísel je 200.
         }
         System.out.println("2 : pocet cisel: " + numOfNumbersCannotBeDecomposed);
     }
+## A3: 
+Zadání: Collatzova posloupnost je definována následovně: „vezmi přirozené číslo, pokud je
+sudé,  vyděl  jej  dvěma,  pokud  je  liché,  vynásob  jej  třemi  a  přičti  jedničku;  tento
+postup opakuj, dokud nedostaneš číslo jedna. Například pro číslo 27 potřebujeme
+111 kroků, než se dostaneme na číslo 1. Pro které číslo menší než 10000 potřebujeme
+nejvíce kroků?
+## A3: Výsledky:
+Je to číslo 6171 a potřebujume 261 kroků.
+## A3: Kód:
+    public static int getNumOfSteps(int i){
+        int steps = 0;
+        do{
+            if(i % 2 == 0)
+                i = (int) (i/2);
+            else
+                i = 3*i + 1;
+            
+            steps++;
+        } while(i != 1);
+        
+        return steps;
+    }
+    
+    public static void three(){
+        int numOfSteps = 0;
+        int number = 1;
+        for(int i = 1; i < 10000; i++){
+            if(numOfSteps < getNumOfSteps(i)){
+                numOfSteps = getNumOfSteps(i);
+                number = i;
+            }
+        }
+        System.out.println("3 : cislo: " + number);
+        System.out.println("3 : pocet kroku: " + numOfSteps);
