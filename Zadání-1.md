@@ -397,9 +397,9 @@ místo prvočísel budeme do spirály zakreslovat čísla dělitelná k (vyzkou�
 •počet kroků algoritmu – efektivní modulo varianta,
 •různé  způsoby  barevného  znázornění  (např.  kombinace  obou  předchozích  do jednoho obrázku).
 ### D: Obrázky:
-Odčítací varianta:
+Odčítací varianta:\
 ![euclidSubtraction](https://github.com/martinm1/IV122/blob/master/cv1/euclidSubtraction.png)
-Efektivní modulo varianta:
+Efektivní modulo varianta:\
 ![euclidModulo](https://github.com/martinm1/IV122/blob/master/cv1/euclidModulo.png)
 Kombinace:
 ![euclidCombined](https://github.com/martinm1/IV122/blob/master/cv1/euclidCombined.png)
