@@ -1,4 +1,4 @@
-Odkaz na projekt: https://github.com/martinm1/IV122/tree/master/cv2 \
+Odkaz na projekt: https://github.com/martinm1/IV122/tree/master/cv2 
 # A) Generování kombinací, permutací, variací
 ### A: Zadání:
 •Vstup: seznam, přirozené číslo k
