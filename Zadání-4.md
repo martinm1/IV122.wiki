@@ -3,6 +3,7 @@ Odkaz na projekt: https://github.com/martinm1/IV122/tree/master/cv4
 ### A: Zadání:
 Pomocí bitmapové grafiky (operace putpixel) vykreslete následující útvary (trojúhelník musí být rovnostranný).
 ### A: 1: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv4/DiskImplicit.png \
 ![](https://github.com/martinm1/IV122/blob/master/cv4/DiskImplicit.png)
 ### A: 1: Kód:
 ```java
@@ -44,6 +45,7 @@ Pomocí bitmapové grafiky (operace putpixel) vykreslete následující útvary 
     }
 ```
 ### A: 2 implicitně: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv4/CircleImplicit.png \
 ![](https://github.com/martinm1/IV122/blob/master/cv4/CircleImplicit.png)
 ### A: 2 implicitně: Kód:
 ```java
@@ -87,6 +89,7 @@ Pomocí bitmapové grafiky (operace putpixel) vykreslete následující útvary 
     }
 ```
 ### A: 2 parametricky: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv4/CircleParametric.png \
 ![](https://github.com/martinm1/IV122/blob/master/cv4/CircleParametric.png)
 ### A: 2 parametricky: Kód:
 ```java
@@ -134,6 +137,7 @@ Pomocí bitmapové grafiky (operace putpixel) vykreslete následující útvary 
     }
 ```
 ### A: 3: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv4/SpiralParametric.png \
 ![](https://github.com/martinm1/IV122/blob/master/cv4/SpiralParametric.png)
 ### A: 3: Kód:
 ```java
@@ -184,6 +188,7 @@ Pomocí bitmapové grafiky (operace putpixel) vykreslete následující útvary 
     }
 ```
 ### A: 4: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv4/TriangleImplicit.png \
 ![](https://github.com/martinm1/IV122/blob/master/cv4/TriangleImplicit.png)
 ### A: 4: Kód:
 ```java
