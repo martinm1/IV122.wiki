@@ -7,6 +7,7 @@ Které z přirozených čísel menších než 10000 má nejvíce dělitelů? Je 
 Počet dělitelů tohoto čísla je 63.\
 Číslo není jednoznačné.
 ### A1: Kód:
+```java
     public static int getNumOfDivisors(int i){
         int numOfDivisorsOfI = 0;
         for(int j = 1; j < i; j++){
@@ -39,6 +40,7 @@ Počet dělitelů tohoto čísla je 63.\
         System.out.println("1 : pocet delitelu toho cisla: " + maxNumOfDivisors);
         System.out.println("1 : cislo je jednoznacne: " + unambiguous);
     }
+```
 ### A2: Zadání: 
 Některá  čísla  jdou  vyjádřit  jako  součet  tří  druhých  mocnin  přirozených  čísel,  například 964 = 6^2+ 12^2+ 28^2. Jiná takto vyjádřit nejdou, například číslo 7. Kolik přirozených čísel menších než 1000 takto vyjádřit nejde?
 ### A2: Výsledky:
