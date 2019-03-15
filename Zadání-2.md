@@ -1,9 +1,9 @@
 Odkaz na projekt: https://github.com/martinm1/IV122/tree/master/cv2 \
-#A) Generování kombinací, permutací, variací
-###A: Zadání:
+# A) Generování kombinací, permutací, variací
+### A: Zadání:
 •Vstup: seznam, přirozené číslo k
 •Výstup: výpis všech permutací, k prvkových kombinací (s opakováním), k prvkových variací (s opakováním)
-###A: Kód: Permutace:
+### A: Kód: Permutace:
 ```java
     public static ArrayList permutations(ArrayList list, ArrayList tupleList){
         ArrayList finalList = new ArrayList();
@@ -25,7 +25,7 @@ Odkaz na projekt: https://github.com/martinm1/IV122/tree/master/cv2 \
         return finalList;
     }
 ```
-###A: Kód: Variace:
+### A: Kód: Variace:
 ```java
     public static ArrayList variations(ArrayList list, ArrayList tupleList, int k){
         ArrayList finalList = new ArrayList();
@@ -48,7 +48,7 @@ Odkaz na projekt: https://github.com/martinm1/IV122/tree/master/cv2 \
         return finalList;
     }
 ```
-###A: Kód: Variace s opakováním:
+### A: Kód: Variace s opakováním:
 ```java
     public static ArrayList variationsWithRepetition(ArrayList list, ArrayList tupleList, int k){
         ArrayList finalList = new ArrayList();
@@ -67,7 +67,7 @@ Odkaz na projekt: https://github.com/martinm1/IV122/tree/master/cv2 \
         return finalList;
     }
 ```
-###A: Kód: Kombinace:
+### A: Kód: Kombinace:
 ```java
     public static ArrayList combinations(ArrayList list, ArrayList tupleList, int k){
         ArrayList finalList = new ArrayList();
@@ -96,7 +96,7 @@ Odkaz na projekt: https://github.com/martinm1/IV122/tree/master/cv2 \
         return finalList;
     }
 ```
-###A: Kód: Kombinace s opakováním:
+### A: Kód: Kombinace s opakováním:
 ```java
     public static ArrayList combinationsWithRepetition(ArrayList list, ArrayList tupleList, int k){
         ArrayList finalList = new ArrayList();
