@@ -396,12 +396,11 @@ místo prvočísel budeme do spirály zakreslovat čísla dělitelná k (vyzkou�
 •počet kroků algoritmu – odčítací varianta,
 •počet kroků algoritmu – efektivní modulo varianta,
 •různé  způsoby  barevného  znázornění  (např.  kombinace  obou  předchozích  do jednoho obrázku).
-### D: Obrázky:
-Odčítací varianta:\
+### D: Obrázky: Odčítací varianta:
 ![euclidSubtraction](https://github.com/martinm1/IV122/blob/master/cv1/euclidSubtraction.png)
-Efektivní modulo varianta:\
+### D: Obrázky: Efektivní modulo varianta:
 ![euclidModulo](https://github.com/martinm1/IV122/blob/master/cv1/euclidModulo.png)
-Kombinace:
+### D: Obrázky: Kombinace:
 ![euclidCombined](https://github.com/martinm1/IV122/blob/master/cv1/euclidCombined.png)
 ### D: Kód:
 ```java
