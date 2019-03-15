@@ -133,6 +133,8 @@ Odkaz na projekt: https://github.com/martinm1/IV122/tree/master/cv2
 Vstup: n, d
 Výstup: Prvních n řádků Pascalova trojúhelníku, přičemž však nevypisujeme přímo čísla, ale znázorňujeme zbytek po dělení d.
 Výstup zpracujte jako obrázek, zkuste najít vstupy, které dávají zajímavý výstup.
+### B: Obrázek:
+![](https://github.com/martinm1/IV122/blob/master/cv2/pascalTriangle.png)
 ### B: Kód:
 ```java
     public static void pascalTriangle(int h, int d){
