@@ -1,7 +1,7 @@
 Odkaz na projekt: https://github.com/martinm1/IV122/tree/master/cv1
 # A) Hrátky s čísly
-## A1:  
-Zadání: Které z přirozených čísel menších než 10000 má nejvíce dělitelů? Je odpověď na tuto otázku jednoznačná?
+### A1:  Zadání: 
+Které z přirozených čísel menších než 10000 má nejvíce dělitelů? Je odpověď na tuto otázku jednoznačná?
 ### A1: Výsledky:
 Číslo s největším počtem dělitelů je 9240.\
 Počet dělitelů tohoto čísla je 63.\
@@ -39,8 +39,8 @@ Počet dělitelů tohoto čísla je 63.\
         System.out.println("1 : pocet delitelu toho cisla: " + maxNumOfDivisors);
         System.out.println("1 : cislo je jednoznacne: " + unambiguous);
     }
-## A2: 
-Zadání: Některá  čísla  jdou  vyjádřit  jako  součet  tří  druhých  mocnin  přirozených  čísel,  například 964 = 6^2+ 12^2+ 28^2. Jiná takto vyjádřit nejdou, například číslo 7. Kolik přirozených čísel menších než 1000 takto vyjádřit nejde?
+### A2: Zadání: 
+Některá  čísla  jdou  vyjádřit  jako  součet  tří  druhých  mocnin  přirozených  čísel,  například 964 = 6^2+ 12^2+ 28^2. Jiná takto vyjádřit nejdou, například číslo 7. Kolik přirozených čísel menších než 1000 takto vyjádřit nejde?
 ### A2: Výsledky:
 Počet takových čísel je 200.
 ### A2: Kód:
@@ -67,8 +67,8 @@ Počet takových čísel je 200.
         }
         System.out.println("2 : pocet cisel: " + numOfNumbersCannotBeDecomposed);
     }
-## A3: 
-Zadání: Collatzova posloupnost je definována následovně: „vezmi přirozené číslo, pokud je
+### A3: Zadání: 
+Collatzova posloupnost je definována následovně: „vezmi přirozené číslo, pokud je
 sudé,  vyděl  jej  dvěma,  pokud  je  liché,  vynásob  jej  třemi  a  přičti  jedničku;  tento
 postup opakuj, dokud nedostaneš číslo jedna. Například pro číslo 27 potřebujeme
 111 kroků, než se dostaneme na číslo 1. Pro které číslo menší než 10000 potřebujeme
