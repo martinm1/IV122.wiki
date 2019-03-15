@@ -195,3 +195,51 @@ Pro pascalTriangle(500, 5):
         fs.saveAsPng("pascalTriangle.png");
     }
 ```
+# C) Výpočet π
+### C: Zadání:
+Implementujte několik metod pro aproximativní výpočet hodnoty π(minimálně Gregoryho-Leibnizova řada, Archimedova řada, Monte Carlo metoda, ideálně vyhledejte samostatně nějakou další). Experimentálně vyhodnoťte jednotlivé metody, např. jaké přesnosti jsou schopny dosáhnout během 1 vteřiny?
+### C: Kód:
+```java
+    public static double piGregoryLeibniz(int numberOfIteratons){
+        double pi = 0.0;
+        
+        for(int k = 0; k <= numberOfIteratons-1; k++){
+            pi += ((double)(4*Math.pow((-1), k)))
+                   /((double)(2*k +1));
+        }
+        
+        return pi;
+    }
+    
+    
+    public static double piArchimedes(int numberOfIteratons){
+        double a = 2.0*Math.sqrt(3);
+        double b = 3.0;
+        
+        for(int i = 0; i < numberOfIteratons; i++){
+            a=2*a*b/(a+b);
+            b=Math.sqrt(a*b);
+        }
+        
+        return a;
+    }
+    
+    public static double piMonteCarlo(int numberOfIteratons){
+        double total = 0;
+        double success = 0;
+        
+        Random rand = new Random();
+        
+        for(int i = 0; i < numberOfIteratons; i++){
+            double a = rand.nextDouble();
+            double b = rand.nextDouble();
+            
+            total+=1.0;
+            if(1 > a*a+b*b){
+                success+=1.0;
+            }
+        }
+        
+        return (4.0*success/total);
+    }
+```
