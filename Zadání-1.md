@@ -296,12 +296,12 @@ přesně těch uvedených). Vyvarujte se copy&paste kódu.
     }
 ```
 # C) Ulamova spirála
-### B: Zadání: 
+### C: Zadání: 
 Vytvořte program, který generuje Ulamovu spirálu. Vyzkoušejte, jak to dopadne, když
 místo prvočísel budeme do spirály zakreslovat čísla dělitelná k (vyzkoušejte např. 4, 5, 8). Soustřeďte se na elegantní zápis programu (vyvarujte se copy&paste kódu).
-### B: Obrázek:
+### C: Obrázek:
 ![](https://github.com/martinm1/IV122/blob/master/cv1/ulamSpiral.png)
-### B: Kód:
+### C: Kód:
 ```java
     public static void ulamSpiral(){
         int w = 200;
@@ -387,5 +387,148 @@ místo prvočísel budeme do spirály zakreslovat čísla dělitelná k (vyzkou�
         
         FileSaver fs = new FileSaver(img);
         fs.saveAsPng("ulamSpiral.png");
+    }
+```
+# D) Vizualizace NSD
+### D: Zadání: 
+1.  Napište program generující obrázek vizualizující největší společné dělitele.
+2.  Napište program generující obrázek vizualizující délku běhu Euklidova algoritmu:
+•počet kroků algoritmu – odčítací varianta,
+•počet kroků algoritmu – efektivní modulo varianta,
+•různé  způsoby  barevného  znázornění  (např.  kombinace  obou  předchozích  do jednoho obrázku).
+### D: Obrázky:
+Odčítací varianta:
+![euclidSubtraction](https://github.com/martinm1/IV122/blob/master/cv1/euclidSubtraction.png)
+Efektivní modulo varianta:
+![euclidModulo](https://github.com/martinm1/IV122/blob/master/cv1/euclidModulo.png)
+Kombinace:
+![euclidCombined](https://github.com/martinm1/IV122/blob/master/cv1/euclidCombined.png)
+### D: Kód:
+```java
+    public static int euclidNumOfStepsSubtraction(int smaller, int larger){
+        if(smaller > larger){
+            int r = smaller;
+            smaller = larger;
+            larger = r;
+        }
+        
+        if (smaller == 0) return 0;
+        else return euclidNumOfStepsSubtraction(smaller, larger-smaller) + 1;
+    }
+    
+    public static int euclidNumOfStepsModulo(int smaller, int larger){
+        if(smaller > larger){
+            int r = smaller;
+            smaller = larger;
+            larger = r;
+        }
+        
+        if (smaller == 0) return 0;
+        else return euclidNumOfStepsSubtraction(larger % smaller, smaller) + 1;
+    }
+    
+    public static void euclidSubtraction(){
+        int w = 500;
+        int h = 500;
+        
+        ColorProcessor ip = new ColorProcessor(w, h);
+        
+        
+        int[] pixelRGB = new int[3];
+        
+        pixelRGB[0] = 0;
+        pixelRGB[1] = 0;
+        pixelRGB[2] = 0;
+        
+        for (int x = 0; x < w; x++)
+        {
+            for (int y = 0; y < h; y++)
+            {
+                if(euclidNumOfStepsSubtraction(x,y) < 256){
+                    pixelRGB[0] = euclidNumOfStepsSubtraction(x,y);
+                }
+                else{
+                    pixelRGB[0] = 0;
+                }
+                ip.putPixel(x, y, pixelRGB);
+            }
+        }
+        ImagePlus img = new ImagePlus("image", ip);
+        //img.show();
+        
+        FileSaver fs = new FileSaver(img);
+        fs.saveAsPng("euclidSubtraction.png");
+    }
+    
+    public static void euclidModulo(){
+        int w = 500;
+        int h = 500;
+        
+        ColorProcessor ip = new ColorProcessor(w, h);
+        
+        
+        int[] pixelRGB = new int[3];
+        
+        pixelRGB[0] = 0;
+        pixelRGB[1] = 0;
+        pixelRGB[2] = 0;
+        
+        for (int x = 0; x < w; x++)
+        {
+            for (int y = 0; y < h; y++)
+            {
+                if(euclidNumOfStepsModulo(x,y) < 256){
+                    pixelRGB[0] = euclidNumOfStepsModulo(x,y);
+                }
+                else{
+                    pixelRGB[0] = 0;
+                }
+                ip.putPixel(x, y, pixelRGB);
+            }
+        }
+        ImagePlus img = new ImagePlus("image", ip);
+        //img.show();
+        
+        FileSaver fs = new FileSaver(img);
+        fs.saveAsPng("euclidModulo.png");
+    }
+    
+        public static void euclidCombined(){
+        int w = 500;
+        int h = 500;
+        
+        ColorProcessor ip = new ColorProcessor(w, h);
+        
+        
+        int[] pixelRGB = new int[3];
+        
+        pixelRGB[0] = 0;
+        pixelRGB[1] = 0;
+        pixelRGB[2] = 0;
+        
+        for (int x = 0; x < w; x++)
+        {
+            for (int y = 0; y < h; y++)
+            {
+                if(euclidNumOfStepsSubtraction(x,y) < 256){
+                    pixelRGB[0] = euclidNumOfStepsSubtraction(x,y);
+                }
+                else{
+                    pixelRGB[0] = 0;
+                }
+                if(euclidNumOfStepsModulo(x,y) < 256){
+                    pixelRGB[1] = euclidNumOfStepsModulo(x,y);
+                }
+                else{
+                    pixelRGB[1] = 0;
+                }
+                ip.putPixel(x, y, pixelRGB);
+            }
+        }
+        ImagePlus img = new ImagePlus("image", ip);
+        //img.show();
+        
+        FileSaver fs = new FileSaver(img);
+        fs.saveAsPng("euclidCombined.png");
     }
 ```
