@@ -229,7 +229,7 @@ public class SVG {
 Práci s bitmapovou grafikou otestujte vytvořením následujícího obrázku: ...
 ### B: Část 2: Obrázek:
 ![](https://github.com/martinm1/IV122/blob/master/cv1/bitmap.png)
-### B: Část 1: Kód: 
+### B: Část 2: Kód: 
 ```java
     public static void bitmap(){
         int w = 500;
