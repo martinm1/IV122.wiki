@@ -440,8 +440,8 @@ https://github.com/martinm1/IV122/blob/master/cv3/C3SierpinskiTriangle.svg
     }
 ```
 ### C: Pětiúhelníková vločka: Obrázek:
-https://github.com/martinm1/IV122/blob/master/cv3/C3SierpinskiTriangle.svg
-![](https://github.com/martinm1/IV122/blob/master/cv3/C3SierpinskiTriangle.png)
+https://github.com/martinm1/IV122/blob/master/cv3/C4SnowFlake.svg
+![](https://github.com/martinm1/IV122/blob/master/cv3/C4SnowFlake.png)
 ### C: Pětiúhelníková vločka: Kód:
 ```java
     public static void snowFlakeIteration(SVG svg, Turtle turtle, int numberOfIterations, double step){
