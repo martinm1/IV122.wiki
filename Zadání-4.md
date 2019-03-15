@@ -42,3 +42,143 @@ Pomocí bitmapové grafiky (operace putpixel) vykreslete následující útvary 
         fs.saveAsPng("DiskImplicit.png");
     }
 ```
+### A: 2 implicitně: Obrázek:
+![](https://github.com/martinm1/IV122/blob/master/cv4/CircleImplicit.png)
+### A: 2 implicitně: Kód:
+```java
+    public static void CircleImplicit(double radius){
+        int w = 500;
+        int h = 500;
+        
+        int centerX = 250;
+        int centerY = 250;
+        
+        ColorProcessor ip = new ColorProcessor(w, h);
+        
+        
+        int[] pixelRGB = new int[3];
+        int[] pixelRGBinner = new int[3];
+        
+        pixelRGB[0] = 255;
+        pixelRGB[1] = 255;
+        pixelRGB[2] = 255;
+        
+        pixelRGBinner[0] = 0;
+        pixelRGBinner[1] = 0;
+        pixelRGBinner[2] = 0;
+        
+        for (int x = 0; x < w; x++)
+        {
+            for (int y = 0; y < h; y++)
+            {
+                if((x-centerX)*(x-centerX) + (y-centerY)*(y-centerY) < radius*radius
+                 && (x-centerX)*(x-centerX) + (y-centerY)*(y-centerY) > (radius-3)*(radius-3)
+                  )
+                    ip.putPixel(x, y, pixelRGBinner);
+                else
+                    ip.putPixel(x, y, pixelRGB);
+            }
+        }
+        ImagePlus img = new ImagePlus("image", ip);
+        //img.show();
+        FileSaver fs = new FileSaver(img);
+        fs.saveAsPng("CircleImplicit.png");
+    }
+```
+### A: 2 parametricky: Obrázek:
+![](https://github.com/martinm1/IV122/blob/master/cv4/CircleParametric.png)
+### A: 2 parametricky: Kód:
+```java
+    public static void CircleParametric(double radius, double step){
+        int w = 500;
+        int h = 500;
+        
+        int centerX = 250;
+        int centerY = 250;
+        
+        ColorProcessor ip = new ColorProcessor(w, h);
+        
+        
+        int[] pixelRGB = new int[3];
+        int[] pixelRGBinner = new int[3];
+        
+        pixelRGB[0] = 255;
+        pixelRGB[1] = 255;
+        pixelRGB[2] = 255;
+        
+        pixelRGBinner[0] = 0;
+        pixelRGBinner[1] = 0;
+        pixelRGBinner[2] = 0;
+        
+        for (int x = 0; x < w; x++)
+        {
+            for (int y = 0; y < h; y++)
+            {
+                ip.putPixel(x, y, pixelRGB);
+            }
+        }
+        
+        for(double i = 0; i < 2*Math.PI; i+=step){
+            int x = centerX + (int) Math.floor(radius*Math.cos(i)+0.5);
+            int y = centerY + (int) Math.floor(radius*Math.sin(i)+0.5);
+            
+            ip.putPixel(x, y, pixelRGBinner);
+        }
+        
+        
+        ImagePlus img = new ImagePlus("image", ip);
+        //img.show();
+        FileSaver fs = new FileSaver(img);
+        fs.saveAsPng("CircleParametric.png");
+    }
+```
+### A: 3: Obrázek:
+![](https://github.com/martinm1/IV122/blob/master/cv4/SpiralParametric.png)
+### A: 3: Kód:
+```java
+    public static void SpiralParametric(double step, double limit){
+        int w = 500;
+        int h = 500;
+        
+        int centerX = 250;
+        int centerY = 250;
+        
+        ColorProcessor ip = new ColorProcessor(w, h);
+        
+        
+        int[] pixelRGB = new int[3];
+        int[] pixelRGBinner = new int[3];
+        
+        pixelRGB[0] = 255;
+        pixelRGB[1] = 255;
+        pixelRGB[2] = 255;
+        
+        pixelRGBinner[0] = 0;
+        pixelRGBinner[1] = 0;
+        pixelRGBinner[2] = 0;
+        
+        for (int x = 0; x < w; x++)
+        {
+            for (int y = 0; y < h; y++)
+            {
+                ip.putPixel(x, y, pixelRGB);
+            }
+        }
+        
+        double radius = 0;
+        
+        for(double i = 0; i < limit; i+=step){
+            radius += step;
+            int x = centerX + (int) Math.floor(radius*Math.cos(i)+0.5);
+            int y = centerY + (int) Math.floor(radius*Math.sin(i)+0.5);
+            
+            ip.putPixel(x, y, pixelRGBinner);
+        }
+        
+        
+        ImagePlus img = new ImagePlus("image", ip);
+        //img.show();
+        FileSaver fs = new FileSaver(img);
+        fs.saveAsPng("SpiralParametric.png");
+    }
+```
