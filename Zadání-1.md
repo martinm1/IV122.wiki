@@ -265,3 +265,33 @@ přesně těch uvedených). Vyvarujte se copy&paste kódu.
 ### B: Část 3: Obrázky:
 ![star4](https://github.com/martinm1/IV122/blob/master/cv1/star4.png)
 ![weirdThing](https://github.com/martinm1/IV122/blob/master/cv1/weirdThing.png)
+### B: Část 3: Kód:
+```java
+    public static void star4(){
+        int size = 500;
+        
+        SVG svg = new SVG(size, size, "star4");
+        for(int i = 0; i <= size/2; i = i+25){
+            svg.line(size/2, size/2+i, size-i, size/2, 0, 0, 0);
+            svg.line(size/2, size/2-i, size-i, size/2, 0, 0, 0);
+            
+            svg.line(size/2, size/2+i, i, size/2, 0, 0, 0);
+            svg.line(size/2, size/2-i, i, size/2, 0, 0, 0);
+        }
+        svg.save();
+    }
+    
+    public static void weirdThing(){
+        int size = 500;
+        
+        SVG svg = new SVG(size, size, "weirdThing");
+        for(int i = 0; i <= size; i = i+25){
+            svg.line(size, i, size-i, size, 0, 0, 0);
+            svg.line(size, i, i, 0, 0, 0, 0);
+            
+            svg.line(0, i, size-i, 0, 0, 0, 0);
+            svg.line(0, i, i, size, 0, 0, 0);
+        }
+        svg.save();
+    }
+```
