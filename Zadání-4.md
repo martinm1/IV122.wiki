@@ -1,3 +1,4 @@
+Odkaz na projekt: https://github.com/martinm1/IV122/tree/master/cv4
 # A) Základní útvary
 ### A: Zadání:
 Pomocí bitmapové grafiky (operace putpixel) vykreslete následující útvary (trojúhelník musí být rovnostranný).
