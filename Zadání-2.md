@@ -398,3 +398,32 @@ Poměrně rychlé a přesné. Dává uspokojivé výsledky při velkém množstv
         return result;
     }
 ```
+# Volání funkcí programu (Metoda main):
+```java
+    public static void main(String [] args){
+        ArrayList list = new ArrayList();
+        list.add('A');
+        list.add('B');
+        list.add('C');
+        //list.add('D');
+        
+        System.out.println("pernutace: "+ permutations(list, new ArrayList()));
+        System.out.println("variace: "+ variations(list, new ArrayList(), 2));
+        System.out.println("variace s opakovanim: "+ variationsWithRepetition(list, new ArrayList(), 2));
+        System.out.println("kombinace: "+ combinations(list, new ArrayList(), 2));
+        System.out.println("kombinace s opakovanim: : "+ combinationsWithRepetition(list, new ArrayList(), 2));
+        pascalTriangle(500, 5);
+        
+        System.out.println(piGregoryLeibniz(600));
+        System.out.println(piArchimedes(600));
+        System.out.println(piMonteCarlo(6000000));
+        
+        System.out.println(ApproximatePowerBisection(3.69, 4.7, 30, 1));
+        System.out.println(ApproximatePowerRandom(3.69, 4.7, 30, 1));
+        
+        MathContext mc = new MathContext(20, RoundingMode.HALF_UP);
+        System.out.println(SeriesApproximatePower(3.69, 4.7, 100, 500, mc));
+
+        System.out.println(Math.pow(3.69, 4.7));
+    }
+```
