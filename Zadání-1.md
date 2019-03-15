@@ -259,3 +259,7 @@ Práci s bitmapovou grafikou otestujte vytvořením následujícího obrázku: .
         fs.saveAsPng("bitmap.png");
     }
 ```
+### B: Část 3: Zadání:
+Práci s vektorovou grafikou otestujte vytvořením hvězdy a několika jejích variací (ne nutně
+přesně těch uvedených). Vyvarujte se copy&paste kódu.
+### B: Část 3: Obrázky:
