@@ -308,9 +308,9 @@ Pomalé, dává uspokojivé výsledky pro velké množtví iterací, malá čís
         return result;
     }
 ```
-### D: Pomocí hledání n-té odmocniny:
+### D: Pomocí hledání n-té odmocniny půlením intervalu:
 O něco rychlejší, opět dává uspokojivé výsledky pro velké množtví iterací, malá čísla a celočíselné exponenty a exponenty blízké celočíseným.
-### D: Pomocí náhodného hledání n-té odmocniny : Kód:
+### D: Pomocí hledání n-té odmocniny půlením intervalu : Kód:
 ```java
     public static BigDecimal ApproximatePowerBisection(double number, double exponent, int numberOfIterations, int exponentPrecision){
         int wholeExponent = (int) Math.floor(exponent);
