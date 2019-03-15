@@ -101,3 +101,45 @@ Je to číslo 6171 a potřebujume 261 kroků.
         }
         System.out.println("3 : cislo: " + number);
         System.out.println("3 : pocet kroku: " + numOfSteps);
+### A4: Zadání:
+Jaký je součet všech prvočísel, která jsou menší než 1000 a neobsahují žádnou trojku?
+### A4: Výsledky:
+Je to 49061.
+### A4: Kód:
+    public static boolean isPrime(int number){
+        if(number == 0 || number == 1){
+            return false;
+        }
+        
+        boolean prime = true;
+        
+        for (int i = 2; i<=Math.sqrt(number); i++){
+            if (number % i == 0){
+                prime = false;
+            }
+        }
+        
+        return prime;
+    }
+    
+    public static void four(){
+        int sum = 0;
+        
+        for (int i = 0; i < 10; i++)
+            for (int j = 0; j < 10; j++)
+                for (int k = 0; k < 10; k++){
+                    if(i != 3 && j != 3 && k!= 3){
+                        int number = 100*i+10*j+k;
+                        if (isPrime(number)){
+                            sum+= number;
+                        }
+                    } 
+                }
+        System.out.println("4 : soucet: " + sum);
+    }
+### A5: Zadání:
+### A5: Výsledky:
+### A5: Kód:
+### A5: Zadání:
+### A5: Výsledky:
+### A5: Kód:
