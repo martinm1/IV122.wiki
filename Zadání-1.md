@@ -228,6 +228,7 @@ public class SVG {
 ### B: Část 2: Zadání:
 Práci s bitmapovou grafikou otestujte vytvořením následujícího obrázku: ...
 ### B: Část 2: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv1/bitmap.png \
 ![](https://github.com/martinm1/IV122/blob/master/cv1/bitmap.png)
 ### B: Část 2: Kód: 
 ```java
@@ -302,6 +303,7 @@ https://github.com/martinm1/IV122/blob/master/cv1/weirdThing.svg \
 Vytvořte program, který generuje Ulamovu spirálu. Vyzkoušejte, jak to dopadne, když
 místo prvočísel budeme do spirály zakreslovat čísla dělitelná k (vyzkoušejte např. 4, 5, 8). Soustřeďte se na elegantní zápis programu (vyvarujte se copy&paste kódu).
 ### C: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv1/ulamSpiral.png \
 ![](https://github.com/martinm1/IV122/blob/master/cv1/ulamSpiral.png)
 ### C: Kód:
 ```java
@@ -399,10 +401,13 @@ místo prvočísel budeme do spirály zakreslovat čísla dělitelná k (vyzkou�
 •počet kroků algoritmu – efektivní modulo varianta,
 •různé  způsoby  barevného  znázornění  (např.  kombinace  obou  předchozích  do jednoho obrázku).
 ### D: Obrázky: Odčítací varianta:
+https://github.com/martinm1/IV122/blob/master/cv1/euclidSubtraction.png \
 ![euclidSubtraction](https://github.com/martinm1/IV122/blob/master/cv1/euclidSubtraction.png)
 ### D: Obrázky: Efektivní modulo varianta:
+https://github.com/martinm1/IV122/blob/master/cv1/euclidModulo.png \
 ![euclidModulo](https://github.com/martinm1/IV122/blob/master/cv1/euclidModulo.png)
 ### D: Obrázky: Kombinace:
+https://github.com/martinm1/IV122/blob/master/cv1/euclidCombined.png \
 ![euclidCombined](https://github.com/martinm1/IV122/blob/master/cv1/euclidCombined.png)
 ### D: Kód:
 ```java
