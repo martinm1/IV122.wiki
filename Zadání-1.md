@@ -46,6 +46,7 @@ Některá  čísla  jdou  vyjádřit  jako  součet  tří  druhých  mocnin  p�
 ### A2: Výsledky:
 Počet takových čísel je 200.
 ### A2: Kód:
+```java
     public static boolean canBeDecomposed(int i){
         boolean canBeDecomposed = false;
         for(int j = 1; j < Math.sqrt(i); j++){
@@ -69,6 +70,7 @@ Počet takových čísel je 200.
         }
         System.out.println("2 : pocet cisel: " + numOfNumbersCannotBeDecomposed);
     }
+```
 ### A3: Zadání: 
 Collatzova posloupnost je definována následovně: „vezmi přirozené číslo, pokud je
 sudé,  vyděl  jej  dvěma,  pokud  je  liché,  vynásob  jej  třemi  a  přičti  jedničku;  tento
@@ -78,6 +80,7 @@ nejvíce kroků?
 ### A3: Výsledky:
 Je to číslo 6171 a potřebujume 261 kroků.
 ### A3: Kód:
+```java
     public static int getNumOfSteps(int i){
         int steps = 0;
         do{
@@ -103,11 +106,13 @@ Je to číslo 6171 a potřebujume 261 kroků.
         }
         System.out.println("3 : cislo: " + number);
         System.out.println("3 : pocet kroku: " + numOfSteps);
+```
 ### A4: Zadání:
 Jaký je součet všech prvočísel, která jsou menší než 1000 a neobsahují žádnou trojku?
 ### A4: Výsledky:
 Součet těchto čísel je 49061.
 ### A4: Kód:
+```java
     public static boolean isPrime(int number){
         if(number == 0 || number == 1){
             return false;
@@ -139,6 +144,7 @@ Součet těchto čísel je 49061.
                 }
         System.out.println("4 : soucet: " + sum);
     }
+```
 ### A5: Zadání:
 Uvažme posloupnost, která začíná dvěmi jedničkami a každý další člen je součtem
 dvou předchozích navýšený o jejich největšího společného dělitele. Posloupnost tedy
@@ -147,6 +153,7 @@ této posloupnosti, který je větší než milion?
 ### A5: Výsledky:
 Hodnota prvku je 1594323.
 ### A5: Kód:
+```java
     public static int euclid(int smaller, int larger){
         if(smaller > larger){
             int r = smaller;
@@ -173,12 +180,13 @@ Hodnota prvku je 1594323.
         } while (second < 1000000);
         System.out.println("5 : cislo: " + second);
     }
+```
 # B) Práce s grafikou
 ### B: Část 1: Zadání: 
 Vytvořte si vlastní knihovnu (případně najděte vhodnou existující) pro snadnou práci
 s vektorovou i bitmapovou grafikou.
 ### B: Část 1: Kód: 
-
+```java
 package com.mycompany.IV122;
 import java.io.PrintWriter;
 public class SVG {
@@ -214,3 +222,4 @@ public class SVG {
         }
     }
 }
+```
