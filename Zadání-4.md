@@ -177,6 +177,10 @@ https://github.com/martinm1/IV122/blob/master/cv4/SpiralParametric.png \
             int x = centerX + (int) Math.floor(radius*Math.cos(i)+0.5);
             int y = centerY + (int) Math.floor(radius*Math.sin(i)+0.5);
             
+            pixelRGBinner[0] = (int) (255*(x)/(w));
+            pixelRGBinner[2] = (int) (255*(y)/(w));
+            pixelRGBinner[1] = (int) (255*(w - x)/(w));
+            
             ip.putPixel(x, y, pixelRGBinner);
         }
         
