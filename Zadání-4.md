@@ -242,3 +242,64 @@ https://github.com/martinm1/IV122/blob/master/cv4/TriangleImplicit.png \
         fs.saveAsPng("TriangleImplicit.png");
     }
 ```
+# B) Mnohoúhelník
+### B: Zadání:
+Napište program, který pomocí bitmapové grafiky (operace putpixel) vykreslí mnohoúhelník, který je zadaný jako seřazený seznam souřadnic vrcholů. Mnohoúhelník může být i nekonvexní. Příklad: (10, 10), (180, 20), (160, 150), (100, 50), (20, 180)
+### B: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv4/ellipseImplicit.png \
+![](https://github.com/martinm1/IV122/blob/master/cv4/ellipseImplicit.png)
+### B: Kód:
+```java
+    public static void ellipseImplicit(double distance){
+        int w = 500;
+        int h = 500;
+        
+        int centerX = 250;
+        int centerY = 250;
+        
+        int focus1X = centerX - 50;
+        int focus2X = centerX + 50;
+        
+        int focus1Y = centerY + 50;
+        int focus2Y = centerY - 50;
+        
+        ColorProcessor ip = new ColorProcessor(w, h);
+        
+        
+        int[] pixelRGB = new int[3];
+        int[] pixelRGBinner = new int[3];
+        
+        pixelRGB[0] = 255;
+        pixelRGB[1] = 255;
+        pixelRGB[2] = 255;
+        
+        pixelRGBinner[0] = 0;
+        pixelRGBinner[1] = 0;
+        pixelRGBinner[2] = 0;
+        
+        for (int x = 0; x < w; x++)
+        {
+            for (int y = 0; y < h; y++)
+            {
+                double sumOfDistances = Math.sqrt((x-focus1X)*(x-focus1X) + (y-focus1Y)*(y-focus1Y)) + Math.sqrt((x-focus2X)*(x-focus2X) + (y-focus2Y)*(y-focus2Y));
+                if(sumOfDistances < distance)
+                {
+                    int value = (int) (255*Math.pow((sumOfDistances/distance), 8));
+                    pixelRGBinner[0] = value;
+                    pixelRGBinner[1] = value;
+                    pixelRGBinner[2] = value;
+                    ip.putPixel(x, y, pixelRGBinner);
+                }
+                else
+                    ip.putPixel(x, y, pixelRGB);
+            }
+        }
+        ImagePlus img = new ImagePlus("image", ip);
+        //img.show();
+        FileSaver fs = new FileSaver(img);
+        fs.saveAsPng("ellipseImplicit.png");
+    }
+```
+# C) Efekty
+### C: Zadání:
+Vygenerujte některé z následujících obrázků a vytvořte vlastní zajímavé obrázky podobného typu.
