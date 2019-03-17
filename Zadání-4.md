@@ -242,13 +242,10 @@ https://github.com/martinm1/IV122/blob/master/cv4/TriangleImplicit.png \
         fs.saveAsPng("TriangleImplicit.png");
     }
 ```
-# B) Mnohoúhelník
-### B: Zadání:
-Napište program, který pomocí bitmapové grafiky (operace putpixel) vykreslí mnohoúhelník, který je zadaný jako seřazený seznam souřadnic vrcholů. Mnohoúhelník může být i nekonvexní. Příklad: (10, 10), (180, 20), (160, 150), (100, 50), (20, 180)
-### B: Obrázek:
+### A: 5: Obrázek:
 https://github.com/martinm1/IV122/blob/master/cv4/ellipseImplicit.png \
 ![](https://github.com/martinm1/IV122/blob/master/cv4/ellipseImplicit.png)
-### B: Kód:
+### A: 5: Kód:
 ```java
     public static void ellipseImplicit(double distance){
         int w = 500;
@@ -298,6 +295,150 @@ https://github.com/martinm1/IV122/blob/master/cv4/ellipseImplicit.png \
         //img.show();
         FileSaver fs = new FileSaver(img);
         fs.saveAsPng("ellipseImplicit.png");
+    }
+```
+# B) Mnohoúhelník
+### B: Zadání:
+Napište program, který pomocí bitmapové grafiky (operace putpixel) vykreslí mnohoúhelník, který je zadaný jako seřazený seznam souřadnic vrcholů. Mnohoúhelník může být i nekonvexní. Příklad: (10, 10), (180, 20), (160, 150), (100, 50), (20, 180)
+### A: 5: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv4/B.png \
+![](https://github.com/martinm1/IV122/blob/master/cv4/B.png)
+### A: 5: Kód:
+```java
+    public static ColorProcessor drawLine(ColorProcessor ip, double ax, double ay, double bx, double by, double tolerance){
+        int w = ip.getWidth();
+        int h = ip.getHeight();
+        
+        int[] pixelRGBinner = new int[3];
+        
+        pixelRGBinner[0] = 0;
+        pixelRGBinner[1] = 0;
+        pixelRGBinner[2] = 0;
+        
+        double vectorX = bx - ax;
+        double vectorY = by - ay;
+        
+        double distAB = Math.sqrt(vectorX*vectorX + vectorY*vectorY);
+        
+        double c = vectorY*ax - vectorX*ay;
+        double a = -vectorY;
+        double b = vectorX;
+        
+        for (int x = 0; x < w; x++)
+        {
+            for (int y = 0; y < h; y++)
+            {
+                double vectorPAX = x - ax;
+                double vectorPAY = y - ay;
+                double distPA = Math.sqrt(vectorPAX*vectorPAX + vectorPAY*vectorPAY);
+                
+                double vectorPBX = x - bx;
+                double vectorPBY = y - by;
+                double distPB = Math.sqrt(vectorPBX*vectorPBX + vectorPBY*vectorPBY);
+                
+                if(Math.abs((a*x + b*y + c)/Math.sqrt(a*a+b*b)) < tolerance && distPA <= distAB && distPB <= distAB)
+                        ip.putPixel(x, y, pixelRGBinner);
+            }
+        }
+        return ip;
+    }
+        
+    public static ColorProcessor drawOutline(ColorProcessor ip, ArrayList pointsX, ArrayList pointsY, double tolerance){
+        if(pointsX.size() > 1){
+            for(int i = 0; i < pointsX.size() - 1; i++){
+                ip = drawLine(ip, (double) pointsX.get(i), (double) pointsY.get(i), (double) pointsX.get(i+1), (double) pointsY.get(i+1), tolerance);
+            }
+            ip = drawLine(ip, (double) pointsX.get(0), (double) pointsY.get(0), (double) pointsX.get(pointsX.size() - 1), (double) pointsY.get(pointsX.size() - 1), tolerance);
+        }
+        return ip;
+    }
+    
+    public static ColorProcessor fillOutline(ColorProcessor ip){
+        int w = ip.getWidth();
+        int h = ip.getHeight();
+        
+        int[] pixelRGBinner = new int[3];
+        int[] pixelRGBcheck = new int[3];
+        
+        pixelRGBinner[0] = 0;
+        pixelRGBinner[1] = 0;
+        pixelRGBinner[2] = 0;
+        
+        boolean readyToChange = false;
+        boolean draw = false;
+        
+        for (int x = 0; x < w; x++)
+        {
+            for (int y = 0; y < h; y++)
+            {
+                ip.getPixel(x, y, pixelRGBcheck);
+                
+                if(pixelRGBcheck[0] == 0) readyToChange = true;
+                
+                if(pixelRGBcheck[0] == 255 && readyToChange){
+                    readyToChange = false;
+                    
+                    boolean hasEnd = false; //check if the region has any end, required for drawing only
+                    for (int y2 = y+1; y2 < h; y2++){
+                        ip.getPixel(x, y2, pixelRGBcheck);
+                        if(pixelRGBcheck[0] == 0) hasEnd = true;
+                    }
+                    if(hasEnd || draw) draw = !draw;
+                }
+                
+                if (draw) ip.putPixel(x, y, pixelRGBinner);
+            }
+        }
+        
+        return ip;
+    }
+    
+    public static void B(){
+        int w = 500;
+        int h = 500;
+        
+        ColorProcessor ip = new ColorProcessor(w, h);
+        
+        int[] pixelRGB = new int[3];
+        pixelRGB[0] = 255;
+        pixelRGB[1] = 255;
+        pixelRGB[2] = 255;
+        
+        
+        ArrayList pointsX = new ArrayList();
+        ArrayList pointsY = new ArrayList();
+        
+        pointsX.add(100.0);
+        pointsY.add(100.0);
+        
+        pointsX.add(250.0);
+        pointsY.add(250.0);
+        
+        pointsX.add(280.0);
+        pointsY.add(120.0);
+        
+        pointsX.add(300.0);
+        pointsY.add(300.0);
+        
+        pointsX.add(80.0);
+        pointsY.add(320.0);
+        
+        for (int x = 0; x < w; x++)
+        {
+            for (int y = 0; y < h; y++)
+            {
+                ip.putPixel(x, y, pixelRGB);
+            }
+        }
+        
+        ip = drawOutline(ip, pointsX, pointsY, 1);
+        ip = fillOutline(ip);
+        
+        ImagePlus img = new ImagePlus("image", ip);
+        //img.show();
+        FileSaver fs = new FileSaver(img);
+        fs.saveAsPng("B.png");
+        
     }
 ```
 # C) Efekty
