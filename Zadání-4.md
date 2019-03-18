@@ -300,10 +300,10 @@ https://github.com/martinm1/IV122/blob/master/cv4/ellipseImplicit.png \
 # B) Mnohoúhelník
 ### B: Zadání:
 Napište program, který pomocí bitmapové grafiky (operace putpixel) vykreslí mnohoúhelník, který je zadaný jako seřazený seznam souřadnic vrcholů. Mnohoúhelník může být i nekonvexní. Příklad: (10, 10), (180, 20), (160, 150), (100, 50), (20, 180)
-### A: 5: Obrázek:
+### B: Obrázek:
 https://github.com/martinm1/IV122/blob/master/cv4/B.png \
 ![](https://github.com/martinm1/IV122/blob/master/cv4/B.png)
-### A: 5: Kód:
+### B: Kód:
 ```java
     public static ColorProcessor drawLine(ColorProcessor ip, double ax, double ay, double bx, double by, double tolerance){
         int w = ip.getWidth();
