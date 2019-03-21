@@ -1,3 +1,4 @@
+Odkaz na projekt: https://github.com/martinm1/IV122/tree/master/cv5
 # A) Průsečíky úseček
 ### A: Zadání:
 Napište program, který vygeneruje N náhodných úseček stejné délky a najde všechny jejich průsečíky.
