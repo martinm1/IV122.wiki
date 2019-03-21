@@ -25,12 +25,6 @@ https://github.com/martinm1/IV122/blob/master/cv5/A.svg \
         return (distPA <= distAB && distPB <= distAB);
     }
     
-    public static boolean abscissasSame(double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4){
-        return (
-                (x1 == x3 && y1 == y3 && x2 == x4 && y2 == y4) 
-              ||(x1 == x4 && y1 == y4 && x2 == x3 && y2 == y3) 
-            );
-    }
     
     public static double[] abscissasCross(double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4){
         
@@ -123,6 +117,14 @@ https://github.com/martinm1/IV122/blob/master/cv5/BTriangulation.svg \
 ![](https://github.com/martinm1/IV122/blob/master/cv5/BTriangulation.png)
 ### B: Kód:
 ```java
+
+    public static boolean abscissasSame(double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4){
+        return (
+                (x1 == x3 && y1 == y3 && x2 == x4 && y2 == y4) 
+              ||(x1 == x4 && y1 == y4 && x2 == x3 && y2 == y3) 
+            );
+    }
+
     public static ArrayList<double[]> generatePoints(int w, int h, int number){
         ArrayList<double[]> points = new ArrayList();
         
