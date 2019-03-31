@@ -98,3 +98,50 @@ Odkaz na zadání: https://www.fi.muni.cz/~xpelanek/IV122/zadani/zadani-fraktaly
         fs.saveAsPng("AChaosGame-n="+ number + ",r=" + r + ".png");
     }
 ```
+# B) Feigenbaumův diagram
+### B: Obrázek:
+![](https://github.com/martinm1/IV122/blob/master/cv6/BFeigenbaum.png)
+### B: Kód:
+```java
+    public static void BFeigenbaum(double xMin, double xMax, double x0, double rMin, double rMax, double rStep){
+        int w = (int)Math.floor((rMax - rMin) / rStep);
+        int h = (int)Math.floor((xMax - xMin) / rStep);
+
+        ColorProcessor ip = new ColorProcessor(w, h);
+    
+        int[] pixelRGB = new int[3];
+        int[] pixelRGBinner = new int[3];
+        
+        pixelRGB[0] = 255;
+        pixelRGB[1] = 255;
+        pixelRGB[2] = 255;
+        
+        pixelRGBinner[0] = 0;
+        pixelRGBinner[1] = 0;
+        pixelRGBinner[2] = 0;
+        
+        ip = drawBackground(ip, pixelRGB);
+        
+        for(double r = rMin; r < rMax; r += rStep)
+        {
+            double x = x0;
+            for (int i = 0; i < 100; i++)
+            {
+                x = x*(1-x)*r;
+            }
+            
+            for (int i = 100; i < 200; i++)
+            {
+                x = x*(1-x)*r;
+                
+                int pointX = (int)Math.floor((r - rMin) / rStep);
+                int pointY = (int)Math.floor((x - xMin) / rStep);
+                ip.putPixel(pointX, pointY, pixelRGBinner);
+            }
+        }
+        
+        ImagePlus img = new ImagePlus("image", ip);
+        FileSaver fs = new FileSaver(img);
+        fs.saveAsPng("BFeigenbaum.png");
+    }
+```
