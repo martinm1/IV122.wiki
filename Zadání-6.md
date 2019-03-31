@@ -1,4 +1,4 @@
-Odkaz na projekt: https://github.com/martinm1/IV122/tree/master/cv6
+Odkaz na projekt: https://github.com/martinm1/IV122/tree/master/cv6 \
 Odkaz na zadání: https://www.fi.muni.cz/~xpelanek/IV122/zadani/zadani-fraktaly-chaos.pdf
 # A) Chaos game
 ### A: Obrázek 1: n=3,r=0.5:
