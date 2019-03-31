@@ -217,9 +217,166 @@ https://github.com/martinm1/IV122/blob/master/cv6/CLSystem1Koch.svg \
     }
 ```
 ### C2: Obrázek:
-https://github.com/martinm1/IV122/blob/master/cv5/A.svg \
-![](https://github.com/martinm1/IV122/blob/master/cv6/CLSystem1Koch.png)
+https://github.com/martinm1/IV122/blob/master/cv6/CLSystem2Sierpinski.svg \
+![](https://github.com/martinm1/IV122/blob/master/cv6/CLSystem2Sierpinski.png)
 ### C2: Kód:
 ```java
+    public static void CLSystem2Sierpinski(){
+        Object[][] rewritingRules = new Object[][]{{'A', "B-A-B"}, {'B', "A+B+A"}};
+        Object[][] turningRules = new Object[][]{{'-', 60.0}, {'+', 300.0}};
+        Object[][] drawingRules = new Object[][]{{'A', 10.0}, {'B', 10.0}};
+        
+        
+        int size = 1000;
+        SVG svg = new SVG(size, size, "CLSystem2Sierpinski");
 
+        Turtle turtle = new Turtle();
+        turtle.initTurtle(size/4, size/1.5, 0, svg);
+        turtle.pendown();
+        
+        CLSystem(svg, turtle, "CLSystem2Sierpinski", "A", 6, rewritingRules, turningRules, drawingRules, 'x', 'x');
+
+        svg.save();
+    }
+```
+
+### C3: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv6/CLSystem3Hilbert.svg \
+![](https://github.com/martinm1/IV122/blob/master/cv6/CLSystem3Hilbert.png)
+### C3: Kód:
+```java
+    public static void CLSystem3Hilbert(){
+        Object[][] rewritingRules = new Object[][]{{'A', "- BF+AFA+FB-"}, {'B', "+AF-BFB-FA+"}};
+        Object[][] turningRules = new Object[][]{{'-', 90.0}, {'+', 270.0}};
+        Object[][] drawingRules = new Object[][]{{'A', 10.0}, {'B', 10.0}, {'F', 10.0}};
+        
+        
+        int size = 1000;
+        SVG svg = new SVG(size, size, "CLSystem3Hilbert");
+
+        Turtle turtle = new Turtle();
+        turtle.initTurtle(size/4, size/4, 0, svg);
+        turtle.pendown();
+        
+        CLSystem(svg, turtle, "CLSystem3Hilbert", "A", 4, rewritingRules, turningRules, drawingRules, 'x', 'x');
+
+        svg.save();
+    }
+```
+### C4: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv6/CLSystem4Tree.svg \
+![](https://github.com/martinm1/IV122/blob/master/cv6/CLSystem4Tree.png)
+### C4: Kód:
+```java
+    public static void CLSystem4Tree(){
+        
+        Object[][] rewritingRules = new Object[][]{{'A', "F[+A]-A"}, {'F', "FF"}};
+        Object[][] turningRules = new Object[][]{{'-', 45.0}, {'+', 315.0}};
+        Object[][] drawingRules = new Object[][]{{'A', 10.0}, {'F', 10.0}};
+        
+        int size = 1000;
+        SVG svg = new SVG(size, size, "CLSystem4Tree");
+
+        Turtle turtle = new Turtle();
+        turtle.initTurtle(size/2, size/2, 0, svg);
+        turtle.pendown();
+        
+        
+        turtle.left(90* 2*Math.PI/360);
+        CLSystem(svg, turtle, "CLSystem4Tree", "A", 5, rewritingRules, turningRules, drawingRules, '[', ']');
+
+        svg.save();
+    }
+```
+### C5: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv6/CLSystem5Tree2.svg \
+![](https://github.com/martinm1/IV122/blob/master/cv6/CLSystem5Tree2.png)
+### C5: Kód:
+```java
+    public static void CLSystem5Tree2(){
+        
+        Object[][] rewritingRules = new Object[][]{{'A', "F-[[A]+A]+F[+FA]-A"}, {'F', "FF"}};
+        Object[][] turningRules = new Object[][]{{'-', 25.0}, {'+', 335.0}};
+        Object[][] drawingRules = new Object[][]{{'A', 10.0}, {'F', 10.0}};
+        
+        int size = 1000;
+        SVG svg = new SVG(size, size, "CLSystem5Tree2");
+
+        Turtle turtle = new Turtle();
+        turtle.initTurtle(size/2, size/1.2, 0, svg);
+        turtle.pendown();
+        
+        
+        turtle.left(90* 2*Math.PI/360);
+        CLSystem(svg, turtle, "CLSystem5Tree2", "A", 4, rewritingRules, turningRules, drawingRules, '[', ']');
+
+        svg.save();
+    }
+```
+### C6: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv6/CLSystem6.svg \
+![](https://github.com/martinm1/IV122/blob/master/cv6/CLSystem6.png)
+### C6: Kód:
+```java
+    public static void CLSystem6(){
+        
+        Object[][] rewritingRules = new Object[][]{{'F', "FF-F-F-F-F-F+F"}};
+        Object[][] turningRules = new Object[][]{{'-', 90.0}, {'+', 270.0}};
+        Object[][] drawingRules = new Object[][]{{'F', 10.0}};
+        
+        int size = 1000;
+        SVG svg = new SVG(size, size, "CLSystem6");
+
+        Turtle turtle = new Turtle();
+        turtle.initTurtle(size/2, size/2, 0, svg);
+        turtle.pendown();
+        
+        
+        CLSystem(svg, turtle, "CLSystem6", "F-F-F-F", 3, rewritingRules, turningRules, drawingRules, '[', ']');
+
+        svg.save();
+    }
+```
+### C7: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv6/CLSystem7.svg \
+![](https://github.com/martinm1/IV122/blob/master/cv6/CLSystem7.png)
+### C7: Kód:
+```java
+    public static void CLSystem7(){
+        
+        Object[][] rewritingRules = new Object[][]{{'F', "FF-F-F-F-FF"}};
+        Object[][] turningRules = new Object[][]{{'-', 90.0}, {'+', 270.0}};
+        Object[][] drawingRules = new Object[][]{{'F', 10.0}};
+        
+        int size = 1000;
+        SVG svg = new SVG(size, size, "CLSystem7");
+
+        Turtle turtle = new Turtle();
+        turtle.initTurtle(size/2, size/2, 0, svg);
+        turtle.pendown();
+        
+        
+        CLSystem(svg, turtle, "CLSystem7", "F-F-F-F", 3, rewritingRules, turningRules, drawingRules, '[', ']');
+
+        svg.save();
+    }
+
+# Volání funkcí programu (Metoda main):
+```java
+    public static void main(String [] args){
+        AChaosGame(3, 100, 0.5, 60000);
+        AChaosGame(5, 100, (1.0/3.0), 60000);
+        AChaosGame(5, 100, (3.0/8.0), 60000);
+        AChaosGame(6, 100, (1.0/3.0), 60000);
+        BFeigenbaum(0, 1, 0.5, 2.4, 4.0, 0.0005);
+        
+        CLSystem1Koch();
+        CLSystem2Sierpinski();
+        CLSystem3Hilbert();
+        CLSystem4Tree();
+        CLSystem5Tree2();
+        CLSystem6();
+        CLSystem7();
+    }
+```
 ```
