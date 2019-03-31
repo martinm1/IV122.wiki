@@ -2,12 +2,16 @@ Odkaz na projekt: https://github.com/martinm1/IV122/tree/master/cv6 \
 Odkaz na zadání: https://www.fi.muni.cz/~xpelanek/IV122/zadani/zadani-fraktaly-chaos.pdf
 # A) Chaos game
 ### A: Obrázek 1: n=3,r=0.5:
+https://github.com/martinm1/IV122/blob/master/cv6/AChaosGame-n%3D3%2Cr%3D0.5.png
 ![](https://github.com/martinm1/IV122/blob/master/cv6/AChaosGame-n%3D3%2Cr%3D0.5.png)
 ### A: Obrázek 2: n=5,r=0.3333333333333333:
+https://github.com/martinm1/IV122/blob/master/cv6/AChaosGame-n%3D5%2Cr%3D0.3333333333333333.png
 ![](https://github.com/martinm1/IV122/blob/master/cv6/AChaosGame-n%3D5%2Cr%3D0.3333333333333333.png)
 ### A: Obrázek 3: n=5,r=0.375:
+https://github.com/martinm1/IV122/blob/master/cv6/AChaosGame-n%3D5%2Cr%3D0.375.png
 ![](https://github.com/martinm1/IV122/blob/master/cv6/AChaosGame-n%3D5%2Cr%3D0.375.png)
 ### A: Obrázek 4: n=6,r=0.3333333333333333:
+https://github.com/martinm1/IV122/blob/master/cv6/AChaosGame-n%3D6%2Cr%3D0.3333333333333333.png
 ![](https://github.com/martinm1/IV122/blob/master/cv6/AChaosGame-n%3D6%2Cr%3D0.3333333333333333.png)
 ### A: Kód:
 ```java
@@ -100,6 +104,7 @@ Odkaz na zadání: https://www.fi.muni.cz/~xpelanek/IV122/zadani/zadani-fraktaly
 ```
 # B) Feigenbaumův diagram
 ### B: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv6/BFeigenbaum.png
 ![](https://github.com/martinm1/IV122/blob/master/cv6/BFeigenbaum.png)
 ### B: Kód:
 ```java
@@ -144,4 +149,77 @@ Odkaz na zadání: https://www.fi.muni.cz/~xpelanek/IV122/zadani/zadani-fraktaly
         FileSaver fs = new FileSaver(img);
         fs.saveAsPng("BFeigenbaum.png");
     }
+```
+# C) L-systémy
+### C1: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv6/CLSystem1Koch.svg \
+![](https://github.com/martinm1/IV122/blob/master/cv6/CLSystem1Koch.png)
+### C1: Kód:
+```java
+    public static void CLSystem(SVG svg, Turtle turtle, String name, String first, int numOfIt, Object[][] rewritingRules, Object[][] turningRules, Object[][] drawingRules, char push, char pop){
+        
+        for(int i = 0; i < numOfIt; i++){
+            String second = "";
+            for(int j = 0; j < first.length(); j++){
+                boolean rewritten = false;
+                
+                for(int k = 0; k < rewritingRules.length; k++){
+                    
+                    if(first.charAt(j) == (char) rewritingRules[k][0]){
+                        second = second + rewritingRules[k][1];
+                        rewritten = true;
+                    }
+                    
+                }
+                if(!rewritten) second = second + first.charAt(j);
+            }
+            first = second;
+        }
+        
+        for(int j = 0; j < first.length(); j++){
+            for(int k = 0; k < drawingRules.length; k++){
+                if(first.charAt(j) == (char) drawingRules[k][0]){
+                    turtle.forward((double) drawingRules[k][1]);
+                }
+            }
+            
+            for(int k = 0; k < turningRules.length; k++){
+                if(first.charAt(j) == (char) turningRules[k][0]){
+                    turtle.right(((double) turningRules[k][1])* 2*Math.PI/360);
+                }
+            }
+            if(first.charAt(j) == push) turtle.push();
+            if(first.charAt(j) == pop) turtle.pop();
+        }
+        
+        
+    }
+
+    public static void CLSystem1Koch(){
+        Object[][] rewritingRules = new Object[][]{{'F', "F+F--F+F"}};
+        Object[][] turningRules = new Object[][]{{'+', 60.0}, {'-', 300.0}};
+        Object[][] drawingRules = new Object[][]{{'F', 10.0}};
+        
+        
+        int size = 1000;
+        SVG svg = new SVG(size, size, "CLSystem1Koch");
+
+        Turtle turtle = new Turtle();
+        turtle.initTurtle(size/2, size/2, 0, svg);
+        turtle.pendown();
+        
+        for(int i = 0; i < 3; i++){
+            CLSystem(svg, turtle,"CLSystem1Koch", "F", 3, rewritingRules, turningRules, drawingRules, 'x', 'x');
+            turtle.left(120* 2*Math.PI/360);
+        }
+        
+        svg.save();
+    }
+```
+### C2: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv5/A.svg \
+![](https://github.com/martinm1/IV122/blob/master/cv6/CLSystem1Koch.png)
+### C2: Kód:
+```java
+
 ```
