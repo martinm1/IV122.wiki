@@ -360,7 +360,7 @@ https://github.com/martinm1/IV122/blob/master/cv6/CLSystem7.svg \
 
         svg.save();
     }
-
+```
 # Volání funkcí programu (Metoda main):
 ```java
     public static void main(String [] args){
