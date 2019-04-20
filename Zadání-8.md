@@ -235,7 +235,7 @@ https://github.com/martinm1/IV122/blob/master/cv8/A2.svg
 
 ### B1: Obrázek:
 https://github.com/martinm1/IV122/blob/master/cv8/BSierpinski.svg
-![](https://github.com/martinm1/IV122/blob/master/cv8/BSierpinski.png)
+![](https://github.com/martinm1/IV122/blob/master/cv8/Bsierpinski.png)
 ### B1: Kód:
 ```java
     public static double[][][] shrink(double[][][] image, double ratio){
@@ -296,7 +296,7 @@ https://github.com/martinm1/IV122/blob/master/cv8/BSierpinski.svg
 ```
 ### B2: Obrázek:
 https://github.com/martinm1/IV122/blob/master/cv8/BSierpinskiRelative.svg
-![](https://github.com/martinm1/IV122/blob/master/cv8/BSierpinskiRelative.png)
+![](https://github.com/martinm1/IV122/blob/master/cv8/BsierpinskiRelative.png)
 ### B2: Kód:
 ```java
     public static void BSierpinskiRelative(double side, int numOfIterations){
