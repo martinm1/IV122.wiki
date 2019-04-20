@@ -232,3 +232,125 @@ https://github.com/martinm1/IV122/blob/master/cv8/A2.svg
         svg.save();
     }
 ```
+
+### B1: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv8/BSierpinski.svg
+![](https://github.com/martinm1/IV122/blob/master/cv8/BSierpinski.png)
+### B1: Kód:
+```java
+    public static double[][][] shrink(double[][][] image, double ratio){
+        MyMatrixUtils myutils = new MyMatrixUtils();
+        double distanceX = image[0][0][0];
+        double distanceY = image[0][1][0];
+        
+        double[][][] newimage = copyField(image);
+        
+        newimage = transformPoints(myutils.translation(new double[]{-distanceX, -distanceY}), newimage);
+        newimage = transformPoints(myutils.scaling(new double[]{ratio, ratio}), newimage);
+        newimage = transformPoints(myutils.translation(new double[]{distanceX, distanceY}), newimage);
+        return newimage;
+    }
+    
+    public static void BSierpinski(double side, int numOfIterations){
+        int size = 1000;
+        SVG svg = new SVG(size, size, "BSierpinski");
+        
+        double centerX = 500.0;
+        double centerY = 500.0;
+        
+        MyMatrixUtils myutils = new MyMatrixUtils();
+        
+        double[][][] image0 = someimage(side);
+        ArrayList<double[][][]> images = new ArrayList();
+        images.add(image0);
+        
+        ArrayList<double[][][]> newimages = new ArrayList();
+        
+        double translate = side;
+        for(int i = 0; i < numOfIterations; i++){
+            translate = translate/2.040816327;
+            
+            for(double[][][] image: images){
+                double[][][] image1 = shrink(image, 0.49);
+                double[][][] image2 = shrink(image, 0.49);
+                double[][][] image3 = shrink(image, 0.49);
+                
+                image2 = transformPoints(myutils.translation(new double[]{translate, 0}), image2);
+                image3 = transformPoints(myutils.translation(new double[]{translate/2, translate}), image3);
+                
+                newimages.add(image1);
+                newimages.add(image2);
+                newimages.add(image3);
+            }
+            images = newimages;
+            newimages = new ArrayList();
+            
+        }
+        
+        for(double[][][] image: images){
+            svg = drawNgon(svg, image, centerX, centerY);
+        }
+        
+        svg.save();
+    }
+```
+### B2: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv8/BSierpinskiRelative.svg
+![](https://github.com/martinm1/IV122/blob/master/cv8/BSierpinskiRelative.png)
+### B2: Kód:
+```java
+    public static void BSierpinskiRelative(double side, int numOfIterations){
+        int size = 1000;
+        SVG svg = new SVG(size, size, "BSierpinskiRelative");
+        
+        double centerX = 500.0;
+        double centerY = 500.0;
+        
+        MyMatrixUtils myutils = new MyMatrixUtils();
+        
+        double[][][] image0 = someimage(side);
+        ArrayList<double[][][]> images = new ArrayList();
+        images.add(image0);
+        
+        ArrayList<double[][][]> newimages = new ArrayList();
+        
+        double translate = side;
+        for(int i = 0; i < numOfIterations; i++){
+            translate = translate/2.040816327;
+            
+            for(double[][][] image: images){
+                double[][][] image1 = shrink(image, 0.49);
+                double[][][] image2 = shrink(image, 0.49);
+                double[][][] image3 = shrink(image, 0.49);
+                
+                image2 = transformPoints(myutils.translation(new double[]{translate, 0}), image2);
+                image3 = transformPoints(myutils.translation(new double[]{0, translate}), image3);
+                
+                newimages.add(image1);
+                newimages.add(image2);
+                newimages.add(image3);
+            }
+            images = newimages;
+            newimages = new ArrayList();
+            
+        }
+        
+        for(double[][][] image: images){
+            svg = drawNgon(svg, image, centerX, centerY);
+        }
+        
+        svg.save();
+    }
+```
+### B: Zbytek vynechán
+
+### Volání funkcí programu (Metoda main):
+```java
+    public static void main(String [] args){
+        A1(50, 11);
+        A2(100, 16);
+        
+        BSierpinski(400,6);
+        BSierpinskiRelative(400,6);
+    }
+```
