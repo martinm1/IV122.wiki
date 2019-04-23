@@ -64,7 +64,7 @@ random3.txt je pravděpodobně náhodná posloupnost  \
 random4.txt pravděpodobně není náhodná posloupnost, protože se vzor 4 1 2 5 opakuje 34 krát  \
 random5.txt pravděpodobně není náhodná posloupnost, protože se vzor 2 6 5 3 opakuje 28 krát  \
 random6.txt pravděpodobně není náhodná posloupnost, protože se vzor 5 2 6 3 opakuje 48 krát  \
-random7.txt je pravděpodobně náhodná posloupnost  \
+random7.txt je pravděpodobně náhodná posloupnost  
 ### A: Nenáhodná čísla: Kód:
 ```java
     public static int[] frequencies(String text){
@@ -174,5 +174,123 @@ random7.txt je pravděpodobně náhodná posloupnost  \
         }
         
         return filename + " je pravděpodobně náhodná posloupnost";
+    }
+```
+
+### C: Centrální limitní věta: graf varianty 1:
+https://github.com/martinm1/IV122/blob/master/cv9/choice1n100k2000.png
+![](https://github.com/martinm1/IV122/blob/master/cv9/choice1n100k2000.png)
+### C: Centrální limitní věta: graf varianty 2:
+https://github.com/martinm1/IV122/blob/master/cv9/choice2n100k2000.png
+![](https://github.com/martinm1/IV122/blob/master/cv9/choice2n100k2000.png)
+### C: Centrální limitní věta: graf varianty 3:
+https://github.com/martinm1/IV122/blob/master/cv9/choice3n100k2000.png
+![](https://github.com/martinm1/IV122/blob/master/cv9/choice3n100k2000.png)
+### C: Centrální limitní věta: komentář:
+Varianty 1 a 2 mají přibližně normální rozdělení. Varianta 3 má bimodální rozdělení. S rostoucím n se graf zešpičaťuje, s rostoucím k se blíží normálnímu rozdělení.
+### C: Centrální limitní věta: kód:
+```java
+    public static int DiceATry(){
+        Random rand = new Random();
+        int dice1 = rand.nextInt(21);
+        
+        if      (dice1 == 0)                dice1 = 1;
+        else if(dice1 >= 1  && dice1 <= 2)  dice1 = 2;
+        else if(dice1 >= 3  && dice1 <= 5)  dice1 = 3;
+        else if(dice1 >= 6  && dice1 <= 9)  dice1 = 4;
+        else if(dice1 >= 10 && dice1 <= 14) dice1 = 5;
+        else if(dice1 >= 15 && dice1 <= 20) dice1 = 6;
+        
+        
+        return dice1;
+    }
+    
+    public static int DiceBTry(){
+        Random rand = new Random();
+        int dice2 = rand.nextInt(21);
+        
+        if     (dice2 == 0)                 dice2 = 6;
+        else if(dice2 >= 1  && dice2 <= 2)  dice2 = 5;
+        else if(dice2 >= 3  && dice2 <= 5)  dice2 = 4;
+        else if(dice2 >= 6  && dice2 <= 9)  dice2 = 3;
+        else if(dice2 >= 10 && dice2 <= 14) dice2 = 2;
+        else if(dice2 >= 15 && dice2 <= 20) dice2 = 1;
+        
+        return dice2;
+    }
+    
+    
+    public static void C(int n, int k, int choice, int numOfColumns){
+        Random rand = new Random();
+        
+        double[] sum = new double[k];
+        double[] averages = new double[k];
+        
+        for(int i = 0; i < k; i++){
+            sum[i] = 0;
+            
+            if(choice == 1){
+                for(int j = 0; j < n; j++){
+                    sum[i] += DiceATry();
+                }
+            }
+            if(choice == 2){
+                for(int j = 0; j < n; j++){
+                    int randomChoice = rand.nextInt(2);
+                    if(randomChoice == 0){
+                        sum[i] += DiceATry();
+                    }
+                    if(randomChoice == 1){
+                        sum[i] += DiceBTry();
+                    }
+                }
+            }
+            if(choice == 3){
+                int randomChoice = rand.nextInt(2);
+                for(int j = 0; j < n; j++){
+                    if(randomChoice == 0){
+                        sum[i] += DiceATry();
+                    }
+                    if(randomChoice == 1){
+                        sum[i] += DiceBTry();
+                    }
+                }
+            }
+            
+            averages[i] = sum[i]/(double)n;
+        }
+        
+        double[] graphAxis = new double[numOfColumns];
+        int[] graphValues = new int[numOfColumns];
+        double step = 7.0/(double) numOfColumns;
+        
+        
+        for(int i = 0; i < graphAxis.length; i++){
+            graphAxis[i] = i*step;
+        }
+        
+        for(int i = 0; i < graphValues.length; i++){
+            graphValues[i] = 0;
+            for(int j = 0; j < averages.length; j++){
+                if(averages[j] > graphAxis[Math.max(0, i-1)]
+                && averages[j] < graphAxis[i]){
+                    graphValues[i]++;
+                }
+            }
+        }
+        
+        //System.out.println("choice" + choice + "n" + n + "k" + k);
+        PrintWriter writer = null;
+        try {
+            writer = new PrintWriter(new String("choice" + choice + "n" + n + "k" + k + ".txt"), "UTF-8");
+        } catch (FileNotFoundException | UnsupportedEncodingException ex) {
+            Logger.getLogger(Cv9.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        
+        for(int i = 0; i < graphAxis.length; i++){
+            //System.out.println(String.format("%.2f", graphAxis[i])+"   " + graphValues[i]);
+            writer.println(String.format("%.2f", graphAxis[i])+"   " + graphValues[i]);
+        }
+        writer.close();
     }
 ```
