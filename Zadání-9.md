@@ -359,9 +359,9 @@ DDicesBayes:0.7999999999999999
         System.out.println(BRandomNumbers("random6.txt"));
         System.out.println(BRandomNumbers("random7.txt"));
         
-        C(1000,2000,1, 140);
-        C(1000,2000,2, 140);
-        C(1000,2000,3, 140);
+        C(100,2000,1, 140);
+        C(100,2000,2, 140);
+        C(100,2000,3, 140);
         
         DDicesSimulation(5, 2, 10000000);
         DDicesBayes(5, 2);
