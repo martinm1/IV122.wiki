@@ -128,3 +128,184 @@ https://github.com/martinm1/IV122/blob/master/cv11/ALinearRegression.png
         fs.saveAsPng("ALinearRegression.png");
     }
 ```
+
+### B: Detekce shluků: Komentář:
+Algoritmus je závislý na vstupních podmínkách. Ideální je malé množství shluků, které jsou od sebe dostatečně vzdálené a nepříliš odhad pozic center shluků. Při vhodných vstupních podmínkách algoritmus konverguje poměrně rychle, k poměrně přesnému výsledku se lze dostat během méně než deseti iterací.
+### B: Detekce shluků: Obrázky:
+![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection0.png)
+![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection1.png)
+![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection2.png)
+![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection3.png)
+![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection4.png)
+![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection5.png)
+![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection6.png)
+![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection7.png)
+### B: Detekce shluků: Kód:
+```java
+    public static double[][] generateClusterCenters(int k, double size, double edge){
+        Random r = new Random();
+        
+        double[][] clusterCenters = new double[k][2];
+        
+        for(int i = 0; i < clusterCenters.length; i++){
+            clusterCenters[i][0] = r.nextDouble()*(size-2*edge)+edge;
+            clusterCenters[i][1] = r.nextDouble()*(size-2*edge)+edge;
+        }
+        return clusterCenters;
+    }
+    
+    public static double[] generatePointsXOfClusters(int nForCluster, double[][] clusterCenters, double sigma){
+        Random r = new Random();
+        
+        double[] pointsX = new double[nForCluster*clusterCenters.length];
+        int k = 0;
+        
+        for(int i = 0; i < clusterCenters.length; i++){
+            for(int j = 0; j < nForCluster; j++){
+                pointsX[k] = r.nextGaussian()*sigma+clusterCenters[i][0];
+                k++;
+            }
+        }
+        return pointsX;
+    }
+    
+    public static double[] generatePointsYOfClusters(int nForCluster, double[][] clusterCenters, double sigma){
+        Random r = new Random();
+        
+        double[] pointsY = new double[nForCluster*clusterCenters.length];
+        int k = 0;
+        
+        for(int i = 0; i < clusterCenters.length; i++){
+            for(int j = 0; j < nForCluster; j++){
+                pointsY[k] = r.nextGaussian()*sigma+clusterCenters[i][1];
+                k++;
+            }
+        }
+        return pointsY;
+    }
+    
+    public static void BClusterDetection(int k, int nForCluster, int size, double sigma, int numOfIterations){
+        int w = size;
+        int h = size;
+        
+        ColorProcessor ip = new ColorProcessor(w, h);
+        
+        int[] pixelRGB = new int[3];
+        
+        pixelRGB[0] = 255;
+        pixelRGB[1] = 255;
+        pixelRGB[2] = 255;
+        
+        int[] pixel1RGB = new int[3];
+        
+        pixel1RGB[0] = 0;
+        pixel1RGB[1] = 0;
+        pixel1RGB[2] = 0;
+        
+        
+        //generate data
+        double[][] clusterCenters = generateClusterCenters(k, size, 3*sigma);
+        double[] pointsX = generatePointsXOfClusters(nForCluster, clusterCenters, sigma);
+        double[] pointsY = generatePointsYOfClusters(nForCluster, clusterCenters, sigma);
+        
+        //detect clusters
+        double[][] newClusterCenters = generateClusterCenters(k, size, 3*sigma);
+        int[] optcluster = new int[pointsX.length];
+        
+        
+        
+        for(int i = 0; i< numOfIterations; i++){
+            
+            for(int j = 0; j < pointsX.length; j++){
+                double mindistance = Double.MAX_VALUE;
+                for(int l = 0; l < newClusterCenters.length; l++){
+                    double distance = Math.sqrt(
+                        (pointsX[j] - newClusterCenters[l][0]) * (pointsX[j] - newClusterCenters[l][0])
+                       +(pointsY[j] - newClusterCenters[l][1]) * (pointsY[j] - newClusterCenters[l][1])
+                    );
+                    if(distance < mindistance){
+                        mindistance = distance;
+                        optcluster[j] = l;
+                    }
+                }
+            }
+            
+            //draw data
+            for (int x = 0; x < w; x++)
+            {
+                for (int y = 0; y < h; y++)
+                {
+                    ip.putPixel(x, y, pixelRGB);
+                }
+            }
+            
+            for(int j = 0; j < clusterCenters.length; j++){
+                for(int x = (int) Math.floor(clusterCenters[j][0]) - 2; x < (int) Math.floor(clusterCenters[j][0]) + 2; x++){
+                    for(int y = (int) Math.floor(clusterCenters[j][1]) - 2; y < (int) Math.floor(clusterCenters[j][1]) + 2; y++){
+                        ip.putPixel(x, y, pixel1RGB);
+                    }
+                }
+            }
+            
+            for(int j = 0; j < newClusterCenters.length; j++){
+                for(int x = (int) Math.floor(newClusterCenters[j][0]) - 2; x < (int) Math.floor(newClusterCenters[j][0]) + 2; x++){
+                    for(int y = (int) Math.floor(newClusterCenters[j][1]) - 2; y < (int) Math.floor(newClusterCenters[j][1]) + 2; y++){
+                        ip.putPixel(x, y, 
+                            new int[]{(150+ j*59) % 255, j*163 % 255, j*97 % 255});
+                    }
+                }
+            }
+            
+            for(int j = 0; j < pointsX.length; j++){
+                if(pointsX[j] >= 0 && pointsX[j] < size && pointsY[j] >= 0 && pointsY[j] < size){
+                    ip.putPixel((int) Math.floor(pointsX[j]),(int) Math.floor(pointsY[j]), 
+                            new int[]{(150+ optcluster[j]*59) % 255, optcluster[j]*163 % 255, optcluster[j]*97 % 255});
+                }
+            }
+            
+            //save
+            ImagePlus img = new ImagePlus("image", ip);
+            //img.show();
+            FileSaver fs = new FileSaver(img);
+            fs.saveAsPng("BClusterDetection"+i+".png");
+            
+            //move cluster centers
+            BigDecimal[][] newCenters = new BigDecimal[k][2];
+            
+            
+            for(int j = 0; j < newClusterCenters.length; j++){
+                newCenters[j][0] = new BigDecimal(0);
+                newCenters[j][1] = new BigDecimal(0);
+            }
+            
+            int[] newClusterCentersPointsNumber = new int[k];
+            for(int j = 0; j < k; j++){
+                newClusterCentersPointsNumber[j] = 0;
+            }
+            
+            
+            for(int j = 0; j < pointsX.length; j++){
+                newCenters[optcluster[j]][0] = newCenters[optcluster[j]][0].add(new BigDecimal(pointsX[j]));
+                newCenters[optcluster[j]][1] = newCenters[optcluster[j]][1].add(new BigDecimal(pointsY[j]));
+                
+                newClusterCentersPointsNumber[optcluster[j]]++;
+            }
+            
+
+            
+            for(int j = 0; j < newClusterCenters.length; j++){
+                if(newClusterCentersPointsNumber[j] == 0) continue;
+                newCenters[j][0] = newCenters[j][0].divide(new BigDecimal(newClusterCentersPointsNumber[j]), 2, BigDecimal.ROUND_HALF_UP);
+                newCenters[j][1] = newCenters[j][1].divide(new BigDecimal(newClusterCentersPointsNumber[j]), 2, BigDecimal.ROUND_HALF_UP);
+            }
+            
+            for(int j = 0; j < newClusterCenters.length; j++){
+                if(newClusterCentersPointsNumber[j] == 0) continue;
+                newClusterCenters[j][0] = newCenters[j][0].doubleValue();
+                newClusterCenters[j][1] = newCenters[j][1].doubleValue();
+            }
+            
+        }
+        
+    }
+```
