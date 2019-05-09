@@ -55,7 +55,7 @@ https://github.com/martinm1/IV122/blob/master/cv11/ALinearRegression.png
         return sum;
     }
     
-    public static void ALinearRegression(double a, double b, int n, double sigma, int size, double step){
+    public static void ALinearRegression(double a, double b, int n, double sigma, int size, double step, boolean generate){
         
         int w = size;
         int h = size;
@@ -80,10 +80,48 @@ https://github.com/martinm1/IV122/blob/master/cv11/ALinearRegression.png
         pixel2RGB[1] = 0;
         pixel2RGB[2] = 0;
         
-        //generate data
-        double[] pointsX = generatePointsX(n, size);
-        double[] pointsY = generatePointsYLine(a, b, pointsX, sigma);
+        double[] pointsX;
+        double[] pointsY;
         
+        if(generate){
+            //generate data
+            pointsX = generatePointsX(n, size);
+            pointsY = generatePointsYLine(a, b, pointsX, sigma);
+        }
+        else{
+            int numberOfLines = 0;
+            
+            try(BufferedReader br = new BufferedReader(new FileReader("linreg.txt"))) {
+                
+                String line = br.readLine();
+                while (line != null) {
+                    numberOfLines++;
+                    line = br.readLine();
+                }
+            } catch (IOException ex) {
+                Logger.getLogger(Cv11.class.getName()).log(Level.SEVERE, null, ex);
+            }
+            
+            pointsX = new double[numberOfLines];
+            pointsY = new double[numberOfLines];
+            
+            try(BufferedReader br = new BufferedReader(new FileReader("linreg.txt"))) {
+                
+                int i = 0;
+                String line = br.readLine();
+                while (line != null) {
+                    pointsX[i] = Double.valueOf(line.split(" ")[0]);
+                    pointsY[i] = Double.valueOf(line.split(" ")[1]);
+                    
+                    pointsX[i] = pointsX[i]*50.0 + 200.0;
+                    pointsY[i] = pointsY[i]*50.0 + 200.0;
+                    i++;
+                    line = br.readLine();
+                }
+            } catch (IOException ex) {
+                Logger.getLogger(Cv11.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
         
         //draw data
         for (int x = 0; x < w; x++)
@@ -94,14 +132,15 @@ https://github.com/martinm1/IV122/blob/master/cv11/ALinearRegression.png
             }
         }
         
-        for(int i = 0; i < n; i++){
+        for(int i = 0; i < pointsX.length; i++){
             if(pointsX[i] >= 0 && pointsX[i] < size && pointsY[i] >= 0 && pointsY[i] < size){
                 ip.putPixel((int) Math.floor(pointsX[i]),(int) Math.floor(pointsY[i]), pixel1RGB);
             }
         }
         
-        ip = drawLine(ip, a, -1.0, b, 1.0, pixel2RGB);
-        
+        if(generate){
+            ip = drawLine(ip, a, -1.0, b, 1.0, pixel2RGB);
+        }
         //grid search
         
         double bestSSE = Double.MAX_VALUE;
@@ -121,17 +160,26 @@ https://github.com/martinm1/IV122/blob/master/cv11/ALinearRegression.png
         //draw result
         ip = drawLine(ip, opta, -1.0, optb, 1.0, pixel1RGB);
         
-        //save
-        ImagePlus img = new ImagePlus("image", ip);
-        //img.show();
-        FileSaver fs = new FileSaver(img);
-        fs.saveAsPng("ALinearRegression.png");
+        if(generate){
+            //save
+            ImagePlus img = new ImagePlus("image", ip);
+            //img.show();
+            FileSaver fs = new FileSaver(img);
+            fs.saveAsPng("ALinearRegression.png");
+        }
+        else{
+            //save
+            ImagePlus img = new ImagePlus("image", ip);
+            //img.show();
+            FileSaver fs = new FileSaver(img);
+            fs.saveAsPng("LoadALinearRegression.png");
+        }
     }
 ```
 
 ### B: Detekce shluků: Komentář:
 Algoritmus je závislý na vstupních podmínkách. Ideální je malé množství shluků, které jsou od sebe dostatečně vzdálené a nepříliš nepřesný odhad pozic center shluků. Při vhodných vstupních podmínkách algoritmus konverguje rychle, k poměrně přesnému výsledku se lze dostat během méně než deseti iterací.
-### B: Detekce shluků: Obrázky:
+### B: Detekce shluků: Obrázky pro generovaná data:
 ![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection0.png)
 ![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection1.png)
 ![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection2.png)
@@ -140,6 +188,10 @@ Algoritmus je závislý na vstupních podmínkách. Ideální je malé množstv�
 ![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection5.png)
 ![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection6.png)
 ![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection7.png)
+### B: Detekce shluků: Obrázky pro poskytnutá data (Old Faithful):
+![](https://github.com/martinm1/IV122/blob/master/cv11/LoadBClusterDetection0.png)
+![](https://github.com/martinm1/IV122/blob/master/cv11/LoadBClusterDetection1.png)
+![](https://github.com/martinm1/IV122/blob/master/cv11/LoadBClusterDetection2.png)
 ### B: Detekce shluků: Kód:
 ```java
     public static double[][] generateClusterCenters(int k, double size, double edge){
@@ -184,7 +236,7 @@ Algoritmus je závislý na vstupních podmínkách. Ideální je malé množstv�
         return pointsY;
     }
     
-    public static void BClusterDetection(int k, int nForCluster, int size, double sigma, int numOfIterations){
+    public static void BClusterDetection(int k, int nForCluster, int size, double sigma, int numOfIterations, boolean generate){
         int w = size;
         int h = size;
         
@@ -202,11 +254,49 @@ Algoritmus je závislý na vstupních podmínkách. Ideální je malé množstv�
         pixel1RGB[1] = 0;
         pixel1RGB[2] = 0;
         
-        
-        //generate data
-        double[][] clusterCenters = generateClusterCenters(k, size, 3*sigma);
-        double[] pointsX = generatePointsXOfClusters(nForCluster, clusterCenters, sigma);
-        double[] pointsY = generatePointsYOfClusters(nForCluster, clusterCenters, sigma);
+        double[][] clusterCenters = null;
+        double[] pointsX;
+        double[] pointsY;
+        if(generate){
+            //generate data
+            clusterCenters = generateClusterCenters(k, size, 3*sigma);
+            pointsX = generatePointsXOfClusters(nForCluster, clusterCenters, sigma);
+            pointsY = generatePointsYOfClusters(nForCluster, clusterCenters, sigma);
+        }
+        else{
+            int numberOfLines = 0;
+            
+            try(BufferedReader br = new BufferedReader(new FileReader("faithful.txt"))) {
+                
+                String line = br.readLine();
+                while (line != null) {
+                    numberOfLines++;
+                    line = br.readLine();
+                }
+            } catch (IOException ex) {
+                Logger.getLogger(Cv11.class.getName()).log(Level.SEVERE, null, ex);
+            }
+            
+            pointsX = new double[numberOfLines];
+            pointsY = new double[numberOfLines];
+            
+            try(BufferedReader br = new BufferedReader(new FileReader("faithful.txt"))) {
+                
+                int i = 0;
+                String line = br.readLine();
+                while (line != null) {
+                    pointsX[i] = Double.valueOf(line.split(" ")[0]);
+                    pointsY[i] = Double.valueOf(line.split(" ")[1]);
+                    
+                    pointsX[i] = pointsX[i]*80.0 + 50.0;
+                    pointsY[i] = pointsY[i]*5.0 +  50.0;
+                    i++;
+                    line = br.readLine();
+                }
+            } catch (IOException ex) {
+                Logger.getLogger(Cv11.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
         
         //detect clusters
         double[][] newClusterCenters = generateClusterCenters(k, size, 3*sigma);
@@ -239,10 +329,12 @@ Algoritmus je závislý na vstupních podmínkách. Ideální je malé množstv�
                 }
             }
             
-            for(int j = 0; j < clusterCenters.length; j++){
-                for(int x = (int) Math.floor(clusterCenters[j][0]) - 2; x < (int) Math.floor(clusterCenters[j][0]) + 2; x++){
-                    for(int y = (int) Math.floor(clusterCenters[j][1]) - 2; y < (int) Math.floor(clusterCenters[j][1]) + 2; y++){
-                        ip.putPixel(x, y, pixel1RGB);
+            if(generate){
+                for(int j = 0; j < clusterCenters.length; j++){
+                    for(int x = (int) Math.floor(clusterCenters[j][0]) - 2; x < (int) Math.floor(clusterCenters[j][0]) + 2; x++){
+                        for(int y = (int) Math.floor(clusterCenters[j][1]) - 2; y < (int) Math.floor(clusterCenters[j][1]) + 2; y++){
+                            ip.putPixel(x, y, pixel1RGB);
+                        }
                     }
                 }
             }
@@ -263,11 +355,20 @@ Algoritmus je závislý na vstupních podmínkách. Ideální je malé množstv�
                 }
             }
             
-            //save
-            ImagePlus img = new ImagePlus("image", ip);
-            //img.show();
-            FileSaver fs = new FileSaver(img);
-            fs.saveAsPng("BClusterDetection"+i+".png");
+            if(generate){
+                //save
+                ImagePlus img = new ImagePlus("image", ip);
+                //img.show();
+                FileSaver fs = new FileSaver(img);
+                fs.saveAsPng("BClusterDetection"+i+".png");
+            }
+            else{
+                //save
+                ImagePlus img = new ImagePlus("image", ip);
+                //img.show();
+                FileSaver fs = new FileSaver(img);
+                fs.saveAsPng("LoadBClusterDetection"+i+".png");
+            }
             
             //move cluster centers
             BigDecimal[][] newCenters = new BigDecimal[k][2];
@@ -313,7 +414,10 @@ Algoritmus je závislý na vstupních podmínkách. Ideální je malé množstv�
 ```java
     public static void main(String [] args)
     {
-        ALinearRegression(1.1, 35.2, 200, 30, 500, 0.3);
-        BClusterDetection(5, 30, 500, 30, 8);
+        ALinearRegression(1.1, 35.2, 200, 30, 500, 0.3, true);
+        BClusterDetection(5, 30, 500, 30, 8, true);
+        
+        ALinearRegression(1.1, 35.2, 200, 30, 500, 0.3, false);
+        BClusterDetection(2, 30, 500, 30, 8, false);
     }
 ```
