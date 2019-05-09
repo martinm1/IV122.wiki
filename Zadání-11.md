@@ -2,10 +2,13 @@ Odkaz na projekt: https://github.com/martinm1/IV122/tree/master/cv11 \
 Odkaz na zadání: https://www.fi.muni.cz/~xpelanek/IV122/zadani/zadani-analyza-dat.pdf
 
 ### A: Lineární regrese: Komentář:
-Vypočtené hodnoty se liší od původních hodnot, to je způsobeno nedostatečně jemným průzkumem sklonu přímky (použité nastavení jsem zvolil, aby se původní a výsledná přímka nepřekryly a na obrázku je bylo možné odlišit). Velké množství dat vede ke zpřesnění, šum k znepřesnění. Odlehlé hodnoty hrají velkou roli při menším množství dat.
-### A: Lineární regrese: Obrázek:
+Vypočtené hodnoty se liší od původních hodnot, to je způsobeno nedostatečně jemným průzkumem sklonu přímky (použité nastavení jsem zvolil, aby se původní a výsledná přímka nepřekryly a na obrázku je bylo možné odlišit). Velké množství dat vede ke zpřesnění, šum k znepřesnění. Odlehlé hodnoty hrají velkou roli při menším množství dat. Pro poskytnutá data byla zvolena vhodná transformace souřadnic.
+### A: Lineární regrese: Obrázek pro generovaná data:
 https://github.com/martinm1/IV122/blob/master/cv11/ALinearRegression.png
 ![](https://github.com/martinm1/IV122/blob/master/cv11/ALinearRegression.png)
+### A: Lineární regrese: Obrázek pro poskytnutá data (linreg):
+https://github.com/martinm1/IV122/blob/master/cv11/LoadALinearRegression.png
+![](https://github.com/martinm1/IV122/blob/master/cv11/LoadALinearRegression.png)
 ### A: Lineární regrese: Kód:
 ```java
     public static double[] generatePointsX(int n, double size){
@@ -178,7 +181,7 @@ https://github.com/martinm1/IV122/blob/master/cv11/ALinearRegression.png
 ```
 
 ### B: Detekce shluků: Komentář:
-Algoritmus je závislý na vstupních podmínkách. Ideální je malé množství shluků, které jsou od sebe dostatečně vzdálené a nepříliš nepřesný odhad pozic center shluků. Při vhodných vstupních podmínkách algoritmus konverguje rychle, k poměrně přesnému výsledku se lze dostat během méně než deseti iterací.
+Algoritmus je závislý na vstupních podmínkách. Ideální je malé množství shluků, které jsou od sebe dostatečně vzdálené a nepříliš nepřesný odhad pozic center shluků. Při vhodných vstupních podmínkách algoritmus konverguje rychle, k poměrně přesnému výsledku se lze dostat během méně než deseti iterací. Pro poskytnutá data byla zvolena vhodná transformace souřadnic.
 ### B: Detekce shluků: Obrázky pro generovaná data:
 ![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection0.png)
 ![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection1.png)
