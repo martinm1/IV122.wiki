@@ -130,7 +130,7 @@ https://github.com/martinm1/IV122/blob/master/cv11/ALinearRegression.png
 ```
 
 ### B: Detekce shluků: Komentář:
-Algoritmus je závislý na vstupních podmínkách. Ideální je malé množství shluků, které jsou od sebe dostatečně vzdálené a nepříliš odhad pozic center shluků. Při vhodných vstupních podmínkách algoritmus konverguje poměrně rychle, k poměrně přesnému výsledku se lze dostat během méně než deseti iterací.
+Algoritmus je závislý na vstupních podmínkách. Ideální je malé množství shluků, které jsou od sebe dostatečně vzdálené a nepříliš nepřesný odhad pozic center shluků. Při vhodných vstupních podmínkách algoritmus konverguje rychle, k poměrně přesnému výsledku se lze dostat během méně než deseti iterací.
 ### B: Detekce shluků: Obrázky:
 ![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection0.png)
 ![](https://github.com/martinm1/IV122/blob/master/cv11/BClusterDetection1.png)
@@ -307,5 +307,13 @@ Algoritmus je závislý na vstupních podmínkách. Ideální je malé množstv�
             
         }
         
+    }
+```
+### Volání funkcí programu (Metoda main):
+```java
+    public static void main(String [] args)
+    {
+        ALinearRegression(1.1, 35.2, 200, 30, 500, 0.3);
+        BClusterDetection(5, 30, 500, 30, 8);
     }
 ```
