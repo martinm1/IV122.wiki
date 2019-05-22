@@ -5,7 +5,7 @@
  \
 ·v zadání 4 jsou vypracované jako bonus funkce odhalující zadané skrývačky a funkce vytvářející novou skrývačku\
  \
-·kreativní postupy řešení je mažné najít například v zadáních 3, 6 a 7\
+·kreativní postupy řešení je možné najít například v zadáních 3, 6 a 7\
  \
 ·jako zajímavé pozorování lze v zadání 13 možné uvést fakt, že pro generování šestiúhelníkového bludiště je možné použít postup velmi podobný postupu pro generování čtvercového bludiště\
  \
