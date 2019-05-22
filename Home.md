@@ -16,6 +16,6 @@
  \
 ·ani po opravách nedostatků zmíněných v poznámkovém bloku v ISu není vždy kód nejstručnější a v některých úlohách se objevuje repetitivní kód\
  \
-·za ošklivý je možné považovat například kód použitý pro vykreslení Ulamovy spirály\
+·za ošklivý je možné považovat například kód použitý pro vykreslení Ulamovy spirály \
  \
-·v zadání 2 je v úloze D v jedné podúloze pro výpočet mocniny použit kód, který kvůli omezenému rozsahu datových typů může při snaze zvýšit přesnost výpočtu selhat (v jiné podúloze úlohy D je naopak použit kód, který je velmi spolehlivý a přesný (výpočet mocniny pomocí sčítání řady))\
+·v zadání 2 je v úloze D v jedné podúloze pro výpočet mocniny použit kód, který kvůli omezenému rozsahu datových typů může při snaze zvýšit přesnost výpočtu selhat (v jiné podúloze úlohy D je naopak použit kód, který je velmi spolehlivý a přesný (výpočet mocniny pomocí sčítání řady))
