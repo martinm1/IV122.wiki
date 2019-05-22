@@ -549,6 +549,50 @@ https://github.com/martinm1/IV122/blob/master/cv3/C4SnowFlake.svg
         svg.save();
     }
 ```
+### C: Bonus: Hilbertova křivka: Obrázek:
+https://github.com/martinm1/IV122/blob/master/cv3/C5BonusHilbert.svg
+![](https://github.com/martinm1/IV122/blob/master/cv3/C5BonusHilbert.png)
+### C: Bonus: Hilbertova křivka: Kód:
+```java
+    public static void HilbertIteration(SVG svg, Turtle turtle, int numberOfIterations, double step, double angle){
+        if(numberOfIterations == 1){
+            turtle.forward(step);
+            turtle.left(angle);
+            turtle.forward(step);
+            turtle.left(angle);
+            turtle.forward(step);
+        }
+        else{
+            turtle.left(angle);
+            HilbertIteration(svg, turtle, numberOfIterations-1, step, -angle);
+            turtle.left(angle);
+            turtle.forward(step);
+            HilbertIteration(svg, turtle, numberOfIterations-1, step, angle);
+            turtle.right(angle);
+            turtle.forward(step);
+            turtle.right(angle);
+            HilbertIteration(svg, turtle, numberOfIterations-1, step, angle);
+            turtle.forward(step);
+            turtle.left(angle);
+            HilbertIteration(svg, turtle, numberOfIterations-1, step, -angle);
+            turtle.left(angle);
+        }
+    
+    }
+    
+    public static void C5BonusHilbert(int numberOfIterations, double step){
+        int size = 500;
+        SVG svg = new SVG(size, size, "C5BonusHilbert");
+        Turtle turtle = new Turtle();
+        turtle.initTurtle(size/2 - 120, size/2 + 200, 0, svg);
+        turtle.pendown();
+        
+        HilbertIteration(svg, turtle, numberOfIterations, step, 90*2*Math.PI/360);
+        
+        svg.save();
+    }
+```
+
 # D) Kreativita želvy
 ### D: Zadání:
 S využitím želví grafiky vytvořte několik vlastních zajímavých obrázků, přičemž se snažte optimalizovat poměr „délka kódu / elegance obrázkuˇ.
@@ -711,5 +755,7 @@ https://github.com/martinm1/IV122/blob/master/cv3/D3.svg
         D1(100, 50, 8);
         D2(null, null, 400, 4);
         D3(200,40);
+        
+        C5BonusHilbert(6,5);
     }
 ```
