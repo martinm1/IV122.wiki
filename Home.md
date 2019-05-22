@@ -1,7 +1,9 @@
 # IV122 Matematika a programování
 
 ## Silné stránky:
-·v zadání 3 je vypracovaná jako bonus  funkce vykreslující Hilbertovu křivku\
+·v zadání 3 je vypracovaná jako bonus funkce vykreslující Hilbertovu křivku\
+ \
+·v zadání 4 jsou vypracované jako bonus funkce odhalující zadané skrývačky a funkce vytvářející novou skrývačku\
  \
 ·kreativní postupy řešení je mažné najít například v zadáních 3, 6 a 7\
  \
