@@ -9,7 +9,7 @@
  \
 ·jako zajímavé pozorování lze v zadání 13 možné uvést fakt, že pro generování šestiúhelníkového bludiště je možné použít postup velmi podobný postupu pro generování čtvercového bludiště\
  \
-·až na část jedné dílčí úlohy v zadání 8 jsou vypracovány veškeré "povinné" úlohy ve všech zadáních
+·až na část jedné dílčí úlohy v zadání 8 (a bonusy) jsou vypracovány veškeré úlohy ve všech zadáních
 
 ## Slabé stránky:
 ·v zadání 8 chybí v dílčí úloze B některé podúlohy\
