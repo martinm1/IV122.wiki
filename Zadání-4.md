@@ -531,29 +531,29 @@ https://github.com/martinm1/IV122/blob/master/cv4/C2Circles.png
     }
 ```
 
-### D: Bonus: Vstupy:
+### D: Bonus: Skrývačky: Vstupy:
 https://github.com/martinm1/IV122/blob/master/cv4/skryvacka1.png
 ![](https://github.com/martinm1/IV122/blob/master/cv4/skryvacka1.png)
 https://github.com/martinm1/IV122/blob/master/cv4/skryvacka2.png
 ![](https://github.com/martinm1/IV122/blob/master/cv4/skryvacka2.png)
-https://github.com/martinm1/IV122/blob/master/cv4/skryvacka2.png
-![](https://github.com/martinm1/IV122/blob/master/cv4/skryvacka2.png)
+https://github.com/martinm1/IV122/blob/master/cv4/skryvacka3.png
+![](https://github.com/martinm1/IV122/blob/master/cv4/skryvacka3.png)
 
-### D: Bonus: Výstupy:
+### D: Bonus: Skrývačky: Výstupy:
 https://github.com/martinm1/IV122/blob/master/cv4/skryvacka1-result.png
 ![](https://github.com/martinm1/IV122/blob/master/cv4/skryvacka1-result.png)
 https://github.com/martinm1/IV122/blob/master/cv4/skryvacka2-result.png
 ![](https://github.com/martinm1/IV122/blob/master/cv4/skryvacka2-result.png)
-https://github.com/martinm1/IV122/blob/master/cv4/skryvacka2-result.png
-![](https://github.com/martinm1/IV122/blob/master/cv4/skryvacka2-result.png)
-### D: Bonus: Vstup mojí skrývačky:
+https://github.com/martinm1/IV122/blob/master/cv4/skryvacka3-result.png
+![](https://github.com/martinm1/IV122/blob/master/cv4/skryvacka3-result.png)
+### D: Bonus: Skrývačky: Vstup mojí skrývačky:
 https://github.com/martinm1/IV122/blob/master/cv4/skryvacka-source.png
 ![](https://github.com/martinm1/IV122/blob/master/cv4/skryvacka-source.png)
-### D: Bonus: Výstup mojí skrývačky:
+### D: Bonus: Skrývačky: Výstup mojí skrývačky:
 https://github.com/martinm1/IV122/blob/master/cv4/skryvacka-moje.png
 ![](https://github.com/martinm1/IV122/blob/master/cv4/skryvacka-moje.png)
 
-### D: Bonus: Kód:
+### D: Bonus: Skrývačky: Kód:
 ```java
     public static ImageProcessor openImage(String path){
         Opener opener = new Opener(); 
