@@ -1,3 +1,13 @@
-IV122 Matematika a programování
+# IV122 Matematika a programování
 
-Komentáře:
+## Silné stránky:
+-v zadání 3 je vypracovaná jako bonus  funkce vykreslující Hilbertovu křivku
+-kreativní postupy řešení je mažné najít například v zadáních 3, 6 a 7
+-jako zajímavé pozorování lze v zadání 13 možné uvést fakt, že pro generování šestiúhelníkového bludiště je možné použít postup velmi podobný postupu pro generování čtvercového bludiště
+-až na část dílčí úlohy v zadání 8 jsou vypracovány veškeré "povinné" úlohy ve všech zadáních
+
+## Slabé stránky:
+-v zadání 8 chybí v dílčí úloze B některé podúlohy
+-ani po opravách nedostatků zmíněných v poznámkovém bloku v ISu není vždy kód nejstručnější a v některých úlohách se objevuje repetitivní kód
+-za ošklivý je možné považovat například kód použitý pro vykreslení Ulamovy spirály
+-v zadání 2 je v úloze D v jedné podúloze pro výpočet mocniny použit kód, který kvůli omezenému rozsahu datových typů může při snaze zvýšit přesnost výpočtu selhat (v jiné podúloze úlohy D je naopak použit kód, který je velmi spolehlivý a přesný (výpočet mocniny pomocí sčítání řady))
