@@ -14,7 +14,7 @@
 ·až na část jedné dílčí úlohy v zadání 8 (a bonusy) jsou vypracovány všechny úlohy ve všech zadáních
 
 ## Slabé stránky:
-·v zadání 8 chybí v dílčí úloze B některé podúlohy\
+·v zadání 8 chybí v dílčí úloze B generování někerých obrázků\
  \
 ·ani po opravách nedostatků zmíněných v poznámkovém bloku v ISu není vždy kód nejstručnější a v některých úlohách se objevuje repetitivní kód\
  \
