@@ -9,7 +9,7 @@
  \
 ·kreativní postupy řešení je možné najít například v zadáních 3, 6 a 7\
  \
-·jako zajímavé pozorování lze v zadání 13 možné uvést fakt, že pro generování šestiúhelníkového bludiště je možné použít postup velmi podobný postupu pro generování čtvercového bludiště\
+·jako zajímavé pozorování je v zadání 13 možné uvést fakt, že pro generování šestiúhelníkového bludiště je možné použít postup velmi podobný postupu pro generování čtvercového bludiště\
  \
 ·až na část jedné dílčí úlohy v zadání 8 (a bonusy) jsou vypracovány všechny úlohy ve všech zadáních
 
